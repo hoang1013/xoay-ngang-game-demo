@@ -1,0 +1,6 @@
+{
+  "summary":  "Kế hoạch chuyển đổi toàn bộ game Cây Tri Thức sang chế độ màn hình ngang cố định (sensorLandscape), toàn màn hình tràn viền có vùng an toàn camera cho HUD, bố cục HUD ngang gọn gàng, suối nguồn uốn chéo góc trên-phải xuống dưới-trái, cân chỉnh tỷ lệ 16:9 và 20:9 cho mọi màn chơi phụ cùng khung Sổ Tay Sinh Vật tỷ lệ 264:172.",
+  "updatedAt":  "2026-11-24T14:39:04.810835494Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

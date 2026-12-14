@@ -1,0 +1,5 @@
+{
+  "summary":  "Bảng đặc tả cơ chế hoạt động hiện tại (Current System Specification) cho dự án Android Cây Tri Thức.\nTài liệu bao gồm 5 phần chuẩn hóa:\n1. Tổng quan & Kiến trúc hệ thống (bài toán, tech stack thực tế, sơ đồ luồng hoạt động).\n2. Cấu trúc tệp & Vai trò từng module (cấu hình, điểm vào, lưu trữ, âm thanh/cảm biến, 15 file model/engine, ViewModel và các màn hình/component Compose).\n3. Cơ chế xử lý cốt lõi (quản lý State, Global Pause 1s, DataStore, công thức XP & 16 cấp tăng trưởng, hệ sinh thái 12 loài & máu ẩn, ếch & sóc & bảng thuần hóa 2 bước).\n4. Danh sách tính năng đang thực thi thực tế.\n5. Điểm nghẽn, mã thừa, xung đột logic nghiệp vụ, hiệu năng và rủi ro bảo mật.",
+  "updatedAt":  "2026-11-22T05:45:44.115145273Z",
+  "userFacing":  true
+}

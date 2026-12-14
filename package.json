@@ -1,0 +1,41 @@
+{
+  "name": "cay-tri-thuc",
+  "displayName": "Cây Tri Thức",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ứng dụng giáo dục tương tác Cây Tri Thức trên nền tảng Android (Kotlin & Jetpack Compose).",
+  "license": "UNLICENSED",
+  "keywords": [
+    "android",
+    "kotlin",
+    "jetpack-compose",
+    "gradle",
+    "education",
+    "kids",
+    "cay-tri-thuc"
+  ],
+  "scripts": {
+    "build": "gradle :app:assembleDebug",
+    "build:debug": "gradle :app:assembleDebug",
+    "build:release": "gradle :app:assembleRelease",
+    "bundle:release": "gradle :app:bundleRelease",
+    "test": "gradle :app:testDebugUnitTest",
+    "lint": "gradle :app:lintDebug",
+    "check": "gradle :app:check",
+    "clean": "gradle clean"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "android": {
+    "applicationId": "com.aistudio.vuonthuchuso.qnemom",
+    "namespace": "com.example",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "compileSdk": 36,
+    "versionCode": 1,
+    "versionName": "1.0",
+    "agp": "9.1.1",
+    "kotlin": "2.2.10",
+    "composeBom": "2024.09.00"
+  }
+}

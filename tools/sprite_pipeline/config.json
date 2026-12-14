@@ -1,0 +1,100 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "paths": {
+    "pose_library": "00_Pose_Library",
+    "flow_inputs": "00_Flow_Inputs",
+    "staging_data": "_staging_data",
+    "android_animals_dir": "../../app/src/main/assets/animals",
+    "android_manifest": "../../app/src/main/assets/animals/animals_manifest.json",
+    "drive_sync_dir": "G:\\My Drive\\CayTriThuc_DriveSync",
+    "game_assets_dir": "../../app/src/main/assets/animals",
+    "manifest_path": "../../app/src/main/assets/animals/animals_manifest.json",
+    "grass_bg_image": "../../app/src/main/res/drawable-nodpi/bg_ground_meadow_center.png"
+  },
+  "drive_subfolders": {
+    "input_videos": "01_Input_Videos",
+    "processed_videos": "01_Input_Videos/_processed",
+    "pending_review": "04_Cho_Duyet",
+    "approved": "05_Da_Duyet",
+    "needs_fix": "06_Can_Sua_Hoac_Bo",
+    "imported_to_game": "07_Da_Nhap_Game"
+  },
+  "video_pipeline": {
+    "extract_fps": 10,
+    "extract_pool_frames": 28,
+    "loop_min_frames": 8,
+    "loop_max_frames": 20,
+    "max_frames": 20,
+    "target_frame_size": 160,
+    "erode_alpha_px": 1,
+    "alpha_threshold": 110,
+    "column_margin_crop_px": 10,
+    "baseline_y_ratio": 0.90,
+    "rembg_model": "isnet-anime",
+    "ffmpeg_exe": "",
+    "png_quantize_rgba": true,
+    "png_quantize_colors": 256,
+    "restore_small_interior_holes": true,
+    "max_hole_area_ratio": 0.04,
+    "hybrid_bg_tolerance": 28,
+    "stabilize_mode": "foot_lock",
+    "gif_preview_size": 384,
+    "check_grid_cell_size": 256,
+    "check_grid_cols": 5,
+    "suspect_area_deviation": 0.18,
+    "small_speck_ratio": 0.015
+  },
+  "watcher": {
+    "poll_interval_sec": 5.0,
+    "stable_size_sec": 3.0,
+    "log_file": "pipeline.log"
+  },
+  "pose_normalization": {
+    "canvas_size": 1024,
+    "fill_ratio": 0.70,
+    "baseline_y_ratio": 0.85,
+    "rembg_model": "isnet-anime",
+    "alpha_threshold": 16
+  },
+  "flow_export": {
+    "width": 1920,
+    "height": 1080,
+    "background_hex": "#808080",
+    "scale_min": 0.75,
+    "scale_max": 1.20,
+    "offset_y_min": -220,
+    "offset_y_max": 220,
+    "default_mode": "2slot",
+    "modes": {
+      "1slot": {
+        "count": 1,
+        "slot_width": 1920,
+        "slot_height": 1080,
+        "block_size": 800
+      },
+      "2slot": {
+        "count": 2,
+        "slot_width": 960,
+        "slot_height": 1080,
+        "block_size": 740
+      },
+      "3slot": {
+        "count": 3,
+        "slot_width": 640,
+        "slot_height": 1080,
+        "block_size": 520
+      }
+    }
+  },
+  "actions": [
+    { "id": "idle", "label": "idle (đứng thở)" },
+    { "id": "hop", "label": "hop (nhảy tại chỗ)" },
+    { "id": "walk", "label": "walk (đi bộ tại chỗ)" },
+    { "id": "happy", "label": "happy (vui mừng)" },
+    { "id": "fly", "label": "fly (bay vỗ cánh)" },
+    { "id": "eat", "label": "eat (ăn / gật đầu)" }
+  ]
+}

@@ -1,0 +1,3612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cây Tri Thức — Mini-App Chuẩn Hóa Spritesheet (Bước 1)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-soft: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 22px;
+      background: #0b1220;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 420px);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .layout-grid-tab2 {
+      display: grid;
+      grid-template-columns: minmax(270px, 330px) minmax(0, 1.5fr) minmax(300px, 370px);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .layout-grid,
+      .layout-grid-tab2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dropzone {
+      border: 2px dashed #475569;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.5);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      margin-bottom: 12px;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .dropzone strong {
+      color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #052e16;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #0ea5e9;
+      border-color: #0ea5e9;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn.toggle-on {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--warn);
+      color: #fde68a;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #273449 25%, transparent 25%),
+        linear-gradient(-45deg, #273449 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #273449 75%),
+        linear-gradient(-45deg, transparent 75%, #273449 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    #cropCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 620px;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    #flowCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #808080;
+      cursor: ns-resize;
+      user-select: none;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .box-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .box-item {
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .box-item.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .box-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.info {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .status-banner.success {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+
+    .status-banner.warn {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .status-banner.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    /* Tab 2 Pose Library */
+    .pose-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .pose-card {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .pose-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .pose-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      object-fit: contain;
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1e293b 75%),
+        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+
+    .pose-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .pose-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      border: none;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: rgba(239, 68, 68, 0.4);
+    }
+
+    .mode-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #082f49;
+    }
+
+    .slot-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .slot-box {
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .slot-box.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .filename-preview {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #86efac;
+      word-break: break-all;
+    }
+
+    .prompt-box {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    textarea#promptOutput {
+      min-height: 92px;
+      resize: vertical;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .mini-loading {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .bg-mode-panel {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bg-mode-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      cursor: pointer;
+    }
+
+    .radio-pill.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+    }
+
+    .bg-sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .inline-slider {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .inline-slider input[type="range"] {
+      width: 120px;
+    }
+
+    .fix-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tool-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #082f49;
+    }
+
+    .zoom-wrap {
+      display: none;
+      margin-top: 10px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: #0b1220;
+      padding: 10px;
+    }
+
+    .zoom-wrap.show {
+      display: block;
+    }
+
+    .zoom-scroll {
+      max-height: 460px;
+      overflow: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #808080;
+      text-align: center;
+    }
+
+    #zoomCanvas {
+      display: inline-block;
+      background: #808080;
+      cursor: crosshair;
+    }
+
+    .var-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0;
+    }
+
+    .var-chip {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-family: Consolas, monospace;
+      cursor: pointer;
+    }
+
+    .var-chip:hover {
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    .tpl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .tpl-item {
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tpl-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .code-badge {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      background: #0f172a;
+      color: #86efac;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .desc-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+
+    .desc-row {
+      display: grid;
+      grid-template-columns: 120px 1fr auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Tab 4: Video Frame Editor */
+    .layout-grid-tab4 {
+      display: grid;
+      grid-template-columns: minmax(230px, 280px) minmax(0, 1.3fr) minmax(360px, 430px);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1240px) {
+      .layout-grid-tab4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .staging-asset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 640px;
+      overflow-y: auto;
+    }
+
+    .staging-item {
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .staging-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .suspect-badge {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #fecaca;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .frame-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .frame-thumb-card {
+      position: relative;
+      border: 2px solid var(--border);
+      background: #262626;
+      border-radius: 8px;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      opacity: 0.45;
+    }
+
+    .frame-thumb-card.in-loop {
+      opacity: 1;
+      border-color: #22c55e;
+      background: #1f2937;
+    }
+
+    .frame-thumb-card.dropped {
+      opacity: 0.25;
+      border-style: dashed;
+      border-color: #64748b;
+    }
+
+    .frame-thumb-card.suspect {
+      border-color: #ef4444;
+    }
+
+    .frame-thumb-card.editing {
+      box-shadow: 0 0 0 2px #38bdf8;
+    }
+
+    .frame-thumb-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+    }
+
+    .frame-thumb-foot {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    #tab4LoopCanvas,
+    #tab4EditCanvas {
+      width: 100%;
+      max-width: 384px;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .nudge-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      gap: 4px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Cây Tri Thức — Pipeline Spritesheet 2D (Bước 1)</h1>
+      <span>Chạy 100% offline trên PC • Chuẩn hóa 1:1 (1024×1024) & Xuất khung 16:9 (#808080) cho Google Flow</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab1">1. Cắt &amp; Chuẩn hóa Bing AI (1:1)</button>
+      <button class="tab-btn" data-tab="tab2">2. Gom ảnh &amp; Xuất Google Flow (16:9)</button>
+      <button class="tab-btn" data-tab="tab3">3. ⚙️ Kho Prompt</button>
+      <button class="tab-btn" data-tab="tab4">4. 🎞️ Duyệt &amp; Sửa Frame Video</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1 -->
+    <section id="tab1" class="tab-panel active">
+      <div class="layout-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>Khung cắt &amp; nhận diện tư thế</span>
+            <span id="tab1ImgInfo" class="hint-text" style="margin:0;">Chưa nạp ảnh</span>
+          </div>
+
+          <div id="dropzone" class="dropzone">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <div>Kéo-thả ảnh từ Bing AI vào đây hoặc <strong>bấm để chọn file ảnh</strong> (1, 2 hoặc 3 tư thế)</div>
+          </div>
+
+          <div class="bg-mode-panel">
+            <div class="bg-mode-options">
+              <label class="radio-pill active" id="bgModeFloodPill">
+                <input type="radio" name="bgMode" value="floodfill" checked />
+                Tách theo Viền đen (Flood-Fill từ mép)
+              </label>
+              <label class="radio-pill" id="bgModeRembgPill">
+                <input type="radio" name="bgMode" value="rembg" />
+                AI Thông minh (rembg isnet-anime)
+              </label>
+              <label class="radio-pill" id="bgModeKeepPill">
+                <input type="radio" name="bgMode" value="keep" />
+                Giữ nguyên (Ảnh đã trong suốt sẵn)
+              </label>
+            </div>
+            <div id="floodfillSubControls" class="bg-sub-controls">
+              <span class="inline-slider">
+                Tolerance:
+                <input type="range" id="tab1ToleranceRange" min="5" max="60" value="25" />
+                <strong id="tab1ToleranceVal">25</strong>
+              </span>
+              <label class="checkbox-label" style="padding:4px 8px; font-size:12px;">
+                <input type="checkbox" id="antiAliasEdgeCheckbox" checked />
+                Khử răng cưa viền 1px
+              </label>
+            </div>
+            <div id="rembgSubControls" class="bg-sub-controls" style="display:none;">
+              <label class="checkbox-label" style="padding:4px 8px; font-size:12px;">
+                <input type="checkbox" id="fillInteriorHolesCheckbox" checked />
+                Tự vá lỗ nhỏ bên trong (Fill Interior Holes)
+              </label>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn" id="reanalyzeBtn" disabled>Phân tích lại khung</button>
+            <button class="btn" id="drawModeBtn" disabled>+ Vẽ khung mới</button>
+            <button class="btn btn-danger" id="deleteBoxBtn" disabled>Xóa khung đang chọn</button>
+            <span id="analyzeLoading" class="mini-loading" style="display:none;">Đang xử lý...</span>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="cropCanvas" width="900" height="520"></canvas>
+          </div>
+          <div class="hint-text">
+            Mẹo: Bấm chọn khung để di chuyển • Kéo 4 chấm vuông ở góc để chỉnh cỡ • Bật "+ Vẽ khung mới" (hoặc giữ Shift + kéo chuột) để khoanh thêm • Phím Delete để xóa khung đang chọn.
+          </div>
+          <div id="tab1Status" class="status-banner"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Đặt tên tư thế (&lt;tenCon&gt;_&lt;tuThe&gt;)</span>
+            <span id="boxCountBadge" class="hint-text" style="margin:0;">0 khung</span>
+          </div>
+
+          <div id="boxList" class="box-list">
+            <div class="hint-text">Hãy nạp một ảnh Bing AI để tự động phát hiện khung cắt hoặc vẽ khung thủ công.</div>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <button class="btn btn-primary" id="savePosesBtn" disabled style="width: 100%; padding: 11px;">
+              Lưu vào Kho Tư Thế (1024×1024 PNG)
+            </button>
+            <button class="btn btn-accent" id="goTab2Btn" style="width: 100%;">
+              Sang Tab 2: Gom ảnh xuất Google Flow →
+            </button>
+          </div>
+          <div class="hint-text">
+            Chuẩn hóa tự động: cạnh dài nhất = 70% (717px), căn giữa ngang (x=50%), chân chạm y=85%, nền trong suốt 1024×1024 lưu vào <code>00_Pose_Library/</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab2" class="tab-panel">
+      <div class="layout-grid-tab2">
+        <!-- Pose Library -->
+        <div class="card">
+          <div class="card-title">
+            <span>Kho Tư Thế (00_Pose_Library)</span>
+            <button class="btn" id="reloadPosesBtn" style="padding: 5px 10px; font-size: 12px;">Tải lại</button>
+          </div>
+          <div class="hint-text" style="margin: 0 0 10px;">
+            Bấm vào ô Slot muốn gán (bên phải), rồi bấm ảnh dưới đây để đưa vào ô đó.
+          </div>
+          <div id="poseLibraryGrid" class="pose-grid"></div>
+        </div>
+
+        <!-- 16:9 Canvas Preview -->
+        <div class="card">
+          <div class="card-title">
+            <span>Xem trước khung 16:9 (1920×1080)</span>
+            <span class="hint-text" style="margin:0;">Nền xám phẳng #808080</span>
+          </div>
+
+          <div class="mode-group">
+            <button class="mode-pill" data-mode="1slot">1 hình (1slot • 800×800)</button>
+            <button class="mode-pill active" data-mode="2slot">2 hình (2slot • 740×740)</button>
+            <button class="mode-pill" data-mode="3slot">3 hình (3slot • 520×520)</button>
+          </div>
+
+          <div class="fix-toolbar">
+            <button class="tool-btn active" data-tool="select" title="Chọn ô & kéo chỉnh vị trí lên/xuống">🖐️ Chọn &amp; Di chuyển</button>
+            <button class="tool-btn" data-tool="restore" title="Click 1 lần vào mắt trắng/chi tiết bị xóa lẹm để khôi phục từ ảnh gốc">✨ Khôi phục 1-Click</button>
+            <button class="tool-btn" data-tool="erase" title="Click 1 lần vào đốm nền trắng kẹt trong vòng đuôi/khe chân để xóa">🧹 Xóa lỗ nền 1-Click</button>
+            <span class="inline-slider" style="font-size:12px;">
+              Tol:
+              <input type="range" id="tab2ToleranceRange" min="5" max="60" value="28" style="width:90px;" />
+              <strong id="tab2ToleranceVal">28</strong>
+            </span>
+            <button class="btn" id="zoomSlotBtn" style="padding:6px 10px; font-size:12px;">🔍 Zoom Slot: 1x</button>
+            <button class="btn" id="undoPoseBtn" disabled style="padding:6px 10px; font-size:12px;">↩️ Hoàn tác (0)</button>
+          </div>
+
+          <canvas id="flowCanvas" width="960" height="540"></canvas>
+
+          <div id="zoomWrap" class="zoom-wrap">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:12.5px;">
+              <strong id="zoomTitle" style="color:var(--accent);">Phóng to Slot 1</strong>
+              <span class="hint-text" style="margin:0;">Bấm trực tiếp vào mắt trắng hoặc đốm nền trên khung phóng to để sửa chuẩn từng pixel</span>
+            </div>
+            <div class="zoom-scroll">
+              <canvas id="zoomCanvas" width="1024" height="1024"></canvas>
+            </div>
+          </div>
+          <div class="hint-text">
+            * Đường nét đứt chia ô, khung vuông an toàn và đường gióng chân 85% <strong>chỉ hiển thị để căn chỉnh xem trước</strong> — tuyệt đối không in vào ảnh PNG xuất ra. Bạn có thể bấm chọn ô và kéo chuột lên/xuống trực tiếp trên khung.
+          </div>
+
+          <div id="tab2Status" class="status-banner"></div>
+
+          <div class="prompt-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:13px;">Xem trước Prompt (có thể sửa nóng trước khi copy)</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn" id="resetPromptBtn" style="padding: 5px 10px; font-size: 12px;">🔄 Đặt lại từ mẫu</button>
+                <button class="btn" id="copyPromptBtn" style="padding: 5px 10px; font-size: 12px;">Copy lại Prompt</button>
+              </div>
+            </div>
+            <textarea id="promptOutput" style="min-height:155px;" placeholder="Prompt sẽ tự động tạo theo mẫu và các con vật đã chọn..."></textarea>
+          </div>
+        </div>
+
+        <!-- Slot Controls & Export -->
+        <div class="card">
+          <div class="card-title">
+            <span>Tinh chỉnh từng ô &amp; Xuất file</span>
+          </div>
+
+          <div id="slotControls" class="slot-controls"></div>
+
+          <div class="field-group">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <label for="actionSelect"><strong>Loại hành động / Góc nhìn</strong></label>
+              <button class="btn" id="openPromptMgrBtn" style="padding: 3px 9px; font-size: 11.5px;">⚙️ Quản lý Kho Prompt</button>
+            </div>
+            <select id="actionSelect"></select>
+            <input type="text" id="customActionInput" placeholder="Hoặc tự gõ mã hành động riêng (tùy chọn, vd: swim)..." />
+            <label class="checkbox-label" style="padding:5px 9px; font-size:12px;">
+              <input type="checkbox" id="whiteBgCheckbox" />
+              Xuất nền trắng (#FFFFFF) thay cho nền xám #808080
+            </label>
+          </div>
+
+          <div class="field-group">
+            <span style="font-weight:700;">Tên file dự kiến trong 00_Flow_Inputs/</span>
+            <div id="filenamePreview" class="filename-preview">2slot__...__hop.png</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" id="exportFlowBtn" style="width:100%; padding:11px;">
+              Xuất ảnh 16:9 &amp; Copy Prompt
+            </button>
+            <button class="btn" id="openFlowFolderBtn" style="width:100%;">
+              Mở thư mục 00_Flow_Inputs
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROMPT LIBRARY -->
+    <section id="tab3" class="tab-panel">
+      <div class="layout-grid" style="grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);">
+        <div class="card">
+          <div class="card-title">
+            <span>Danh sách mẫu Prompt</span>
+            <button class="btn btn-primary" id="newTemplateBtn" style="padding:6px 11px; font-size:12px;">+ Thêm mẫu mới</button>
+          </div>
+          <div class="hint-text" style="margin:0 0 10px;">
+            Dữ liệu được lưu tại <code>tools/sprite_pipeline/prompts_library.json</code>. Bấm chọn mẫu để sửa, nhân bản hoặc xóa.
+          </div>
+          <div id="templateListEl" class="tpl-list"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <div class="card-title">
+              <span id="tplEditorTitle">Soạn thảo mẫu Prompt</span>
+              <span id="tplEditingIdBadge" class="code-badge">new</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:10px; margin-bottom:10px;">
+              <div class="field-group" style="margin:0;">
+                <label for="tplLabelInput"><strong>Tên hiển thị (tiếng Việt)</strong></label>
+                <input type="text" id="tplLabelInput" placeholder="vd: Đi bộ - Góc chéo hướng về sau" />
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label for="tplActionCodeInput"><strong>Mã đặt tên file (action_code)</strong></label>
+                <input type="text" id="tplActionCodeInput" placeholder="vd: walk_rear34" />
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:8px;">
+              <strong>Bấm để chèn nhanh biến tự động vào vị trí con trỏ:</strong>
+              <div class="var-chips" id="varChipsBar">
+                <button type="button" class="var-chip" data-var="{count_animals}">{count_animals}</button>
+                <button type="button" class="var-chip" data-var="{exact_count_animals}">{exact_count_animals}</button>
+                <button type="button" class="var-chip" data-var="{animals_positioned}">{animals_positioned}</button>
+                <button type="button" class="var-chip" data-var="{column_rule}">{column_rule}</button>
+                <button type="button" class="var-chip" data-var="{bg_color}">{bg_color}</button>
+                <button type="button" class="var-chip" data-var="{bg_margin}">{bg_margin}</button>
+              </div>
+              <textarea id="tplBodyInput" style="min-height:210px; font-size:12.5px; line-height:1.5;" placeholder="Nhập nội dung prompt tiếng Anh có dùng các biến ở trên..."></textarea>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="saveTemplateBtn">💾 Lưu mẫu Prompt</button>
+              <button class="btn btn-accent" id="cloneTemplateBtn">📋 Nhân bản thành mẫu mới</button>
+            </div>
+            <div id="tab3Status" class="status-banner"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Từ điển Mô tả Con Vật (animal_descriptions)</span>
+            </div>
+            <div class="hint-text" style="margin:0 0 8px;">
+              Khi chọn ảnh (vd: <code>rhino_walk.png</code>), app lấy tiền tố <code>rhino</code> để tự điền cụm mô tả tiếng Anh chuẩn.
+            </div>
+            <div class="desc-row" style="margin-bottom:8px;">
+              <input type="text" id="newAnimalKeyInput" placeholder="Mã (vd: rhino)" />
+              <input type="text" id="newAnimalDescInput" placeholder="Mô tả tiếng Anh (vd: the sturdy plump chubby cartoon rhinoceros)" />
+              <button class="btn btn-primary" id="addAnimalDescBtn" style="padding:7px 12px;">+ Lưu</button>
+              <span></span>
+            </div>
+            <div id="animalDescListEl" class="desc-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VIDEO FRAME REVIEW & 1-CLICK EDITOR -->
+    <section id="tab4" class="tab-panel">
+      <div class="layout-grid-tab4">
+        <!-- Cột trái: Danh sách asset trong _staging_data -->
+        <div class="card">
+          <div class="card-title">
+            <span>Asset Video (_staging_data)</span>
+            <button class="btn" id="reloadStagingBtn" style="padding:5px 10px; font-size:12px;">Tải lại</button>
+          </div>
+          <div class="hint-text" style="margin:0 0 10px;">
+            Chọn nhân vật đã tách từ video để chỉnh vòng lặp, bỏ frame lỗi hoặc sửa viền 1-Click.
+          </div>
+          <div id="stagingAssetList" class="staging-asset-list"></div>
+        </div>
+
+        <!-- Vùng giữa: Live Loop Preview + Dải frame #1..#28 -->
+        <div class="card">
+          <div class="card-title">
+            <span id="tab4PreviewTitle">Xem trước vòng lặp trực tiếp</span>
+            <span id="tab4LoopSummary" class="code-badge">Chưa chọn</span>
+          </div>
+
+          <div class="fix-toolbar" style="justify-content:space-between;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <button class="btn" id="tab4PlayBtn" style="padding:5px 10px; font-size:12px;">⏸️ Tạm dừng</button>
+              <select id="tab4BgSelect" style="width:auto; padding:5px 8px; font-size:12px;">
+                <option value="grass">Nền cỏ game</option>
+                <option value="dark" selected>Nền tối #262626 (Soi viền)</option>
+                <option value="checker">Nền ca-rô trong suốt</option>
+              </select>
+              <select id="tab4StabSelect" style="width:auto; padding:5px 8px; font-size:12px;">
+                <option value="foot_lock">Neo: Khóa chân sàn (y=90%)</option>
+                <option value="raw_anchor">Neo: Theo video gốc</option>
+              </select>
+            </div>
+            <label style="font-size:12px; display:inline-flex; align-items:center; gap:5px;">
+              FPS:
+              <input type="number" id="tab4FpsInput" min="1" max="30" value="10" style="width:58px; padding:4px 6px;" />
+            </label>
+          </div>
+
+          <canvas id="tab4LoopCanvas" width="384" height="384"></canvas>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+            <div class="field-group" style="margin:0;">
+              <label for="tab4StartInput"><strong>Frame đầu (Start)</strong></label>
+              <input type="number" id="tab4StartInput" min="1" max="28" value="1" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label for="tab4EndInput"><strong>Frame cuối (End)</strong></label>
+              <input type="number" id="tab4EndInput" min="1" max="28" value="10" />
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top:12px; margin-bottom:6px;">
+            <span style="font-size:13.5px;">Dải toàn bộ frame (Bấm chọn để sửa • Tick để giữ/bỏ)</span>
+            <span class="hint-text" style="margin:0;">Viền đỏ = nghi ngờ lỗi</span>
+          </div>
+          <div id="tab4FrameStrip" class="frame-strip-grid"></div>
+        </div>
+
+        <!-- Cột phải: Khung sửa 1-Click cho frame đang chọn + Xuất -->
+        <div class="card">
+          <div class="card-title">
+            <span id="tab4EditTitle">Sửa chi tiết Frame #1</span>
+            <button class="btn" id="tab4UndoBtn" disabled style="padding:5px 10px; font-size:12px;">↩️ Hoàn tác (0)</button>
+          </div>
+
+          <div class="fix-toolbar">
+            <button class="btn btn-accent" id="tab4RefillFloodBtn" style="padding:6px 10px; font-size:12px;" title="Tách lại frame này từ raw_frames bằng Viền đen Flood-Fill">⚡ Tách lại Viền đen</button>
+            <button class="tool-btn tab4-tool active" data-t4tool="erase" title="Click vào mảng phông bị sót để xóa sạch">🧹 Xóa 1-Click</button>
+            <button class="tool-btn tab4-tool" data-t4tool="restore" title="Click vào phần bị mất để khôi phục từ raw_frames">✨ Khôi phục 1-Click</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <span class="inline-slider" style="font-size:12px;">
+              Tolerance:
+              <input type="range" id="tab4TolRange" min="5" max="60" value="28" style="width:105px;" />
+              <strong id="tab4TolVal">28</strong>
+            </span>
+            <label class="checkbox-label" style="padding:4px 8px; font-size:12px;">
+              <input type="checkbox" id="tab4OnionCheckbox" checked />
+              Bóng mờ frame trước (Onion Skin)
+            </label>
+          </div>
+
+          <canvas id="tab4EditCanvas" width="384" height="384" style="cursor:crosshair;"></canvas>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; background:var(--panel-soft); padding:8px 10px; border-radius:10px; border:1px solid var(--border);">
+            <div style="font-size:12px;">
+              <strong>Nhích tọa độ neo frame</strong>
+              <div id="tab4OffsetReadout" class="hint-text" style="margin:2px 0 4px;">dx=0px, dy=0px</div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <label><input type="radio" name="t4Step" value="1" checked /> 1px</label>
+                <label><input type="radio" name="t4Step" value="2" /> 2px</label>
+                <button class="btn" id="tab4ResetOffsetBtn" style="padding:2px 7px; font-size:11px;">Reset</button>
+              </div>
+            </div>
+            <div class="nudge-pad">
+              <span></span>
+              <button class="btn" data-nudge="0,-1" style="padding:5px;">↑</button>
+              <span></span>
+              <button class="btn" data-nudge="-1,0" style="padding:5px;">←</button>
+              <button class="btn" data-nudge="0,1" style="padding:5px;">↓</button>
+              <button class="btn" data-nudge="1,0" style="padding:5px;">→</button>
+            </div>
+          </div>
+
+          <div id="tab4Status" class="status-banner"></div>
+
+          <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-accent" id="tab4RebuildBtn" style="width:100%; padding:10px;">
+              💾 Lưu &amp; Cập nhật lại GIF duyệt
+            </button>
+            <button class="btn btn-primary" id="tab4PublishBtn" style="width:100%; padding:11px;">
+              ✅ Duyệt &amp; Nạp thẳng vào Game
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BOX_COLORS = ["#22c55e", "#38bdf8", "#f59e0b", "#ec4899", "#a78bfa", "#fb7185"];
+    const KNOWN_POSES = new Set([
+      "idle", "hop", "walk", "run", "happy", "fly", "eat",
+      "jump", "attack", "swim", "knock", "sit", "stand", "sleep"
+    ]);
+
+    const MODE_SPECS = {
+      "1slot": { count: 1, slotW: 1920, slotH: 1080, blockSize: 800 },
+      "2slot": { count: 2, slotW: 960, slotH: 1080, blockSize: 740 },
+      "3slot": { count: 3, slotW: 640, slotH: 1080, blockSize: 520 },
+    };
+
+    const state = {
+      tab: "tab1",
+      // Tab 1
+      currentFile: null,
+      imageId: null,
+      imgObj: null,
+      imgW: 0,
+      imgH: 0,
+      boxes: [],
+      selectedBoxIdx: -1,
+      drawMode: false,
+      dragState: null, // { type: 'move'|'resize'|'draw', handle, boxIdx, startX, startY, origBox }
+      // Tab 2
+      poses: [],
+      poseImageMap: new Map(),
+      mode: "2slot",
+      activeSlotIdx: 0,
+      slots: [
+        { filename: null, scale: 1.0, offsetY: 0, description: "" },
+        { filename: null, scale: 1.0, offsetY: 0, description: "" },
+        { filename: null, scale: 1.0, offsetY: 0, description: "" },
+      ],
+      flowDrag: null,
+      tab2Tool: "select", // "select" | "restore" | "erase"
+      zoomLevel: 1,       // 1 | 2 | 3
+      tab2Busy: false,
+      promptsLib: { animal_descriptions: {}, templates: [] },
+      promptManuallyEdited: false,
+      editingTemplateId: "",
+      // Tab 4
+      stagingAssets: [],
+      t4AssetKey: null,
+      t4Meta: null,
+      t4Frames: [], // [{index, filename, url, raw_url, is_suspect, undo_count}]
+      t4ImageMap: new Map(),
+      t4SelectedFrameIdx: 1,
+      t4Tool: "erase", // "erase" | "restore"
+      t4Playing: true,
+      t4PlayCursor: 0,
+      t4LoopTimer: null,
+      t4Busy: false,
+    };
+
+    // Elements
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const bgModeRadios = document.querySelectorAll('input[name="bgMode"]');
+    const bgModeFloodPill = document.getElementById("bgModeFloodPill");
+    const bgModeRembgPill = document.getElementById("bgModeRembgPill");
+    const bgModeKeepPill = document.getElementById("bgModeKeepPill");
+    const floodfillSubControls = document.getElementById("floodfillSubControls");
+    const rembgSubControls = document.getElementById("rembgSubControls");
+    const tab1ToleranceRange = document.getElementById("tab1ToleranceRange");
+    const tab1ToleranceVal = document.getElementById("tab1ToleranceVal");
+    const antiAliasEdgeCheckbox = document.getElementById("antiAliasEdgeCheckbox");
+    const fillInteriorHolesCheckbox = document.getElementById("fillInteriorHolesCheckbox");
+    const reanalyzeBtn = document.getElementById("reanalyzeBtn");
+    const drawModeBtn = document.getElementById("drawModeBtn");
+    const deleteBoxBtn = document.getElementById("deleteBoxBtn");
+    const analyzeLoading = document.getElementById("analyzeLoading");
+    const cropCanvas = document.getElementById("cropCanvas");
+    const cropCtx = cropCanvas.getContext("2d");
+    const boxListEl = document.getElementById("boxList");
+    const boxCountBadge = document.getElementById("boxCountBadge");
+    const tab1ImgInfo = document.getElementById("tab1ImgInfo");
+    const tab1Status = document.getElementById("tab1Status");
+    const savePosesBtn = document.getElementById("savePosesBtn");
+    const goTab2Btn = document.getElementById("goTab2Btn");
+
+    const poseLibraryGrid = document.getElementById("poseLibraryGrid");
+    const reloadPosesBtn = document.getElementById("reloadPosesBtn");
+    const modePills = document.querySelectorAll(".mode-pill");
+    const flowCanvas = document.getElementById("flowCanvas");
+    const flowCtx = flowCanvas.getContext("2d");
+    const slotControlsEl = document.getElementById("slotControls");
+    const actionSelect = document.getElementById("actionSelect");
+    const customActionInput = document.getElementById("customActionInput");
+    const filenamePreview = document.getElementById("filenamePreview");
+    const exportFlowBtn = document.getElementById("exportFlowBtn");
+    const openFlowFolderBtn = document.getElementById("openFlowFolderBtn");
+    const promptOutput = document.getElementById("promptOutput");
+    const copyPromptBtn = document.getElementById("copyPromptBtn");
+    const resetPromptBtn = document.getElementById("resetPromptBtn");
+    const openPromptMgrBtn = document.getElementById("openPromptMgrBtn");
+    const whiteBgCheckbox = document.getElementById("whiteBgCheckbox");
+    const tab2Status = document.getElementById("tab2Status");
+    const toolBtns = document.querySelectorAll(".tool-btn");
+    const tab2ToleranceRange = document.getElementById("tab2ToleranceRange");
+    const tab2ToleranceVal = document.getElementById("tab2ToleranceVal");
+    const zoomSlotBtn = document.getElementById("zoomSlotBtn");
+    const undoPoseBtn = document.getElementById("undoPoseBtn");
+    const zoomWrap = document.getElementById("zoomWrap");
+    const zoomTitle = document.getElementById("zoomTitle");
+    const zoomCanvas = document.getElementById("zoomCanvas");
+    const zoomCtx = zoomCanvas.getContext("2d");
+
+    // Tab 3 Elements
+    const templateListEl = document.getElementById("templateListEl");
+    const newTemplateBtn = document.getElementById("newTemplateBtn");
+    const tplEditorTitle = document.getElementById("tplEditorTitle");
+    const tplEditingIdBadge = document.getElementById("tplEditingIdBadge");
+    const tplLabelInput = document.getElementById("tplLabelInput");
+    const tplActionCodeInput = document.getElementById("tplActionCodeInput");
+    const tplBodyInput = document.getElementById("tplBodyInput");
+    const saveTemplateBtn = document.getElementById("saveTemplateBtn");
+    const cloneTemplateBtn = document.getElementById("cloneTemplateBtn");
+    const tab3Status = document.getElementById("tab3Status");
+    const varChips = document.querySelectorAll(".var-chip");
+    const newAnimalKeyInput = document.getElementById("newAnimalKeyInput");
+    const newAnimalDescInput = document.getElementById("newAnimalDescInput");
+    const addAnimalDescBtn = document.getElementById("addAnimalDescBtn");
+    const animalDescListEl = document.getElementById("animalDescListEl");
+
+    // Tab 4 Elements
+    const reloadStagingBtn = document.getElementById("reloadStagingBtn");
+    const stagingAssetListEl = document.getElementById("stagingAssetList");
+    const tab4PreviewTitle = document.getElementById("tab4PreviewTitle");
+    const tab4LoopSummary = document.getElementById("tab4LoopSummary");
+    const tab4PlayBtn = document.getElementById("tab4PlayBtn");
+    const tab4BgSelect = document.getElementById("tab4BgSelect");
+    const tab4StabSelect = document.getElementById("tab4StabSelect");
+    const tab4FpsInput = document.getElementById("tab4FpsInput");
+    const tab4LoopCanvas = document.getElementById("tab4LoopCanvas");
+    const tab4LoopCtx = tab4LoopCanvas.getContext("2d");
+    const tab4StartInput = document.getElementById("tab4StartInput");
+    const tab4EndInput = document.getElementById("tab4EndInput");
+    const tab4FrameStripEl = document.getElementById("tab4FrameStrip");
+    const tab4EditTitle = document.getElementById("tab4EditTitle");
+    const tab4UndoBtn = document.getElementById("tab4UndoBtn");
+    const tab4RefillFloodBtn = document.getElementById("tab4RefillFloodBtn");
+    const tab4ToolBtns = document.querySelectorAll(".tab4-tool");
+    const tab4TolRange = document.getElementById("tab4TolRange");
+    const tab4TolVal = document.getElementById("tab4TolVal");
+    const tab4OnionCheckbox = document.getElementById("tab4OnionCheckbox");
+    const tab4EditCanvas = document.getElementById("tab4EditCanvas");
+    const tab4EditCtx = tab4EditCanvas.getContext("2d");
+    const tab4OffsetReadout = document.getElementById("tab4OffsetReadout");
+    const tab4ResetOffsetBtn = document.getElementById("tab4ResetOffsetBtn");
+    const tab4NudgeBtns = document.querySelectorAll("[data-nudge]");
+    const tab4Status = document.getElementById("tab4Status");
+    const tab4RebuildBtn = document.getElementById("tab4RebuildBtn");
+    const tab4PublishBtn = document.getElementById("tab4PublishBtn");
+
+    function getSelectedBgMode() {
+      const checked = document.querySelector('input[name="bgMode"]:checked');
+      return checked ? checked.value : "floodfill";
+    }
+
+    function updateBgModeUi() {
+      const mode = getSelectedBgMode();
+      bgModeFloodPill.classList.toggle("active", mode === "floodfill");
+      bgModeRembgPill.classList.toggle("active", mode === "rembg");
+      bgModeKeepPill.classList.toggle("active", mode === "keep");
+      floodfillSubControls.style.display = mode === "floodfill" ? "flex" : "none";
+      rembgSubControls.style.display = mode === "rembg" ? "flex" : "none";
+    }
+
+    bgModeRadios.forEach(r => r.addEventListener("change", updateBgModeUi));
+    tab1ToleranceRange.addEventListener("input", () => {
+      tab1ToleranceVal.textContent = tab1ToleranceRange.value;
+    });
+    tab2ToleranceRange.addEventListener("input", () => {
+      tab2ToleranceVal.textContent = tab2ToleranceRange.value;
+    });
+
+    function showBanner(el, type, msg) {
+      if (!msg) {
+        el.className = "status-banner";
+        el.textContent = "";
+        return;
+      }
+      el.className = `status-banner show ${type}`;
+      el.textContent = msg;
+    }
+
+    function switchTab(tabId) {
+      state.tab = tabId;
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      tabPanels.forEach(p => p.classList.toggle("active", p.id === tabId));
+      if (tabId === "tab2") {
+        stopTab4LoopTimer();
+        loadPoseLibrary();
+        renderFlowCanvas();
+        updatePromptPreviewIfAuto();
+      } else if (tabId === "tab3") {
+        stopTab4LoopTimer();
+        renderPromptManager();
+      } else if (tabId === "tab4") {
+        loadStagingAssets();
+        startTab4LoopTimer();
+      } else {
+        stopTab4LoopTimer();
+      }
+    }
+
+    tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    goTab2Btn.addEventListener("click", () => switchTab("tab2"));
+    openPromptMgrBtn.addEventListener("click", () => switchTab("tab3"));
+
+    // ---------------- TAB 1: Crop & Normalize ----------------
+    function updateTab1Buttons() {
+      const hasImg = Boolean(state.imgObj);
+      reanalyzeBtn.disabled = !hasImg;
+      drawModeBtn.disabled = !hasImg;
+      deleteBoxBtn.disabled = !(hasImg && state.selectedBoxIdx >= 0 && state.selectedBoxIdx < state.boxes.length);
+      savePosesBtn.disabled = !(hasImg && state.boxes.length > 0);
+      drawModeBtn.classList.toggle("toggle-on", state.drawMode);
+      boxCountBadge.textContent = `${state.boxes.length} khung`;
+    }
+
+    function resizeCropCanvasToImage() {
+      if (!state.imgObj) {
+        cropCanvas.width = 900;
+        cropCanvas.height = 520;
+        return;
+      }
+      const maxW = 920;
+      const maxH = 600;
+      const ratio = Math.min(maxW / state.imgW, maxH / state.imgH, 1.0);
+      cropCanvas.width = Math.max(200, Math.round(state.imgW * ratio));
+      cropCanvas.height = Math.max(200, Math.round(state.imgH * ratio));
+    }
+
+    function imgToCanvasScale() {
+      if (!state.imgW || !state.imgH) return 1;
+      return cropCanvas.width / state.imgW;
+    }
+
+    function clampBox(b) {
+      const minSize = 16;
+      let x = Math.max(0, Math.min(state.imgW - minSize, Math.round(b.x)));
+      let y = Math.max(0, Math.min(state.imgH - minSize, Math.round(b.y)));
+      let w = Math.max(minSize, Math.min(state.imgW - x, Math.round(b.w)));
+      let h = Math.max(minSize, Math.min(state.imgH - y, Math.round(b.h)));
+      return { ...b, x, y, w, h };
+    }
+
+    function getHandlesCanvas(b, s) {
+      const x1 = b.x * s;
+      const y1 = b.y * s;
+      const x2 = (b.x + b.w) * s;
+      const y2 = (b.y + b.h) * s;
+      return {
+        tl: { x: x1, y: y1 },
+        tr: { x: x2, y: y1 },
+        bl: { x: x1, y: y2 },
+        br: { x: x2, y: y2 },
+      };
+    }
+
+    function renderCropCanvas() {
+      cropCtx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+      if (!state.imgObj) {
+        cropCtx.fillStyle = "rgba(15,23,42,0.72)";
+        cropCtx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+        cropCtx.fillStyle = "#94a3b8";
+        cropCtx.font = "600 15px Segoe UI, sans-serif";
+        cropCtx.textAlign = "center";
+        cropCtx.fillText("Chọn hoặc kéo-thả ảnh Bing AI để bắt đầu", cropCanvas.width / 2, cropCanvas.height / 2);
+        return;
+      }
+
+      cropCtx.drawImage(state.imgObj, 0, 0, cropCanvas.width, cropCanvas.height);
+      const s = imgToCanvasScale();
+
+      state.boxes.forEach((box, idx) => {
+        const color = BOX_COLORS[idx % BOX_COLORS.length];
+        const isSel = idx === state.selectedBoxIdx;
+        const rx = box.x * s;
+        const ry = box.y * s;
+        const rw = box.w * s;
+        const rh = box.h * s;
+
+        cropCtx.save();
+        cropCtx.fillStyle = isSel ? "rgba(56, 189, 248, 0.12)" : "rgba(0, 0, 0, 0.06)";
+        cropCtx.fillRect(rx, ry, rw, rh);
+
+        cropCtx.lineWidth = isSel ? 3 : 2;
+        cropCtx.strokeStyle = color;
+        cropCtx.strokeRect(rx, ry, rw, rh);
+
+        // Label badge
+        const badgeText = `#${idx + 1} ${box.name || ""}`;
+        cropCtx.font = "700 12px Segoe UI, sans-serif";
+        const tw = Math.min(220, cropCtx.measureText(badgeText).width + 14);
+        const by = ry >= 24 ? ry - 22 : ry + 2;
+        cropCtx.fillStyle = color;
+        cropCtx.fillRect(rx, by, tw, 20);
+        cropCtx.fillStyle = "#082f49";
+        cropCtx.textBaseline = "middle";
+        cropCtx.fillText(badgeText, rx + 6, by + 10);
+
+        // 4 corner handles
+        const handles = getHandlesCanvas(box, s);
+        const hs = isSel ? 10 : 8;
+        Object.values(handles).forEach(pt => {
+          cropCtx.fillStyle = "#ffffff";
+          cropCtx.strokeStyle = color;
+          cropCtx.lineWidth = 2;
+          cropCtx.fillRect(pt.x - hs / 2, pt.y - hs / 2, hs, hs);
+          cropCtx.strokeRect(pt.x - hs / 2, pt.y - hs / 2, hs, hs);
+        });
+        cropCtx.restore();
+      });
+    }
+
+    function renderBoxList() {
+      boxListEl.innerHTML = "";
+      if (!state.boxes.length) {
+        boxListEl.innerHTML = '<div class="hint-text">Chưa có khung nào. Hãy nạp ảnh hoặc dùng nút "+ Vẽ khung mới".</div>';
+        updateTab1Buttons();
+        return;
+      }
+
+      state.boxes.forEach((box, idx) => {
+        const color = BOX_COLORS[idx % BOX_COLORS.length];
+        const card = document.createElement("div");
+        card.className = "box-item" + (idx === state.selectedBoxIdx ? " selected" : "");
+        card.addEventListener("click", (e) => {
+          if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+          state.selectedBoxIdx = idx;
+          renderCropCanvas();
+          renderBoxList();
+        });
+
+        const head = document.createElement("div");
+        head.className = "box-item-head";
+        head.innerHTML = `
+          <span><span class="color-dot" style="background:${color};"></span>Khung #${idx + 1} (${box.w}×${box.h}px)</span>
+        `;
+        const delBtn = document.createElement("button");
+        delBtn.className = "icon-btn";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", () => {
+          state.boxes.splice(idx, 1);
+          if (state.selectedBoxIdx >= state.boxes.length) {
+            state.selectedBoxIdx = state.boxes.length - 1;
+          }
+          renderCropCanvas();
+          renderBoxList();
+        });
+        head.appendChild(delBtn);
+
+        const row = document.createElement("div");
+        row.className = "input-row";
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.placeholder = "vd: frog_idle";
+        inp.value = box.name || `animal_pose${idx + 1}`;
+        inp.addEventListener("focus", () => {
+          state.selectedBoxIdx = idx;
+          renderCropCanvas();
+        });
+        inp.addEventListener("input", () => {
+          box.name = inp.value;
+          renderCropCanvas();
+        });
+        row.appendChild(inp);
+
+        card.appendChild(head);
+        card.appendChild(row);
+        boxListEl.appendChild(card);
+      });
+      updateTab1Buttons();
+    }
+
+    async function handleSelectedFile(file) {
+      if (!file) return;
+      state.currentFile = file;
+      showBanner(tab1Status, "info", "Đang nạp ảnh và phát hiện khung cắt...");
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = async () => {
+        URL.revokeObjectURL(url);
+        state.imgObj = img;
+        state.imgW = img.naturalWidth;
+        state.imgH = img.naturalHeight;
+        tab1ImgInfo.textContent = `${file.name} (${state.imgW}×${state.imgH}px)`;
+        resizeCropCanvasToImage();
+        renderCropCanvas();
+        await analyzeCurrentFile();
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        showBanner(tab1Status, "error", "Không mở được file ảnh này.");
+      };
+      img.src = url;
+    }
+
+    async function analyzeCurrentFile() {
+      if (!state.currentFile) return;
+      analyzeLoading.style.display = "inline-block";
+      reanalyzeBtn.disabled = true;
+      savePosesBtn.disabled = true;
+
+      try {
+        const fd = new FormData();
+        const bgMode = getSelectedBgMode();
+        fd.append("file", state.currentFile);
+        fd.append("bg_mode", bgMode);
+        fd.append("skip_rembg", String(bgMode === "keep"));
+        fd.append("tolerance", tab1ToleranceRange.value);
+        fd.append("anti_alias_edge", String(antiAliasEdgeCheckbox.checked));
+        fd.append("fill_interior_holes", String(fillInteriorHolesCheckbox.checked));
+
+        const res = await fetch("/api/analyze-image", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Lỗi phân tích ảnh.");
+        }
+
+        state.imageId = data.image_id;
+        const guessPrefix = state.currentFile.name
+          .replace(/\.[^.]+$/, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_+|_+$/g, "")
+          .split("_")[0] || "animal";
+
+        state.boxes = (data.boxes || []).map((b, i) => ({
+          x: b.x,
+          y: b.y,
+          w: b.w,
+          h: b.h,
+          name: `${guessPrefix}_pose${i + 1}`,
+        }));
+        state.selectedBoxIdx = state.boxes.length ? 0 : -1;
+        renderCropCanvas();
+        renderBoxList();
+
+        if (data.warning) {
+          showBanner(tab1Status, "warn", data.warning);
+        } else {
+          showBanner(
+            tab1Status,
+            "success",
+            `Đã phát hiện ${state.boxes.length} khung tư thế. Hãy kiểm tra khung & đặt tên theo mẫu <tenCon>_<tuThe> rồi lưu.`
+          );
+        }
+      } catch (err) {
+        showBanner(tab1Status, "error", err.message || "Không thể phân tích ảnh.");
+      } finally {
+        analyzeLoading.style.display = "none";
+        updateTab1Buttons();
+      }
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) handleSelectedFile(fileInput.files[0]);
+    });
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleSelectedFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    reanalyzeBtn.addEventListener("click", () => analyzeCurrentFile());
+    drawModeBtn.addEventListener("click", () => {
+      state.drawMode = !state.drawMode;
+      updateTab1Buttons();
+    });
+    deleteBoxBtn.addEventListener("click", () => {
+      if (state.selectedBoxIdx >= 0 && state.selectedBoxIdx < state.boxes.length) {
+        state.boxes.splice(state.selectedBoxIdx, 1);
+        state.selectedBoxIdx = Math.min(state.selectedBoxIdx, state.boxes.length - 1);
+        renderCropCanvas();
+        renderBoxList();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (state.tab !== "tab1") return;
+      if (e.key === "Delete" && document.activeElement.tagName !== "INPUT") {
+        if (state.selectedBoxIdx >= 0 && state.selectedBoxIdx < state.boxes.length) {
+          state.boxes.splice(state.selectedBoxIdx, 1);
+          state.selectedBoxIdx = Math.min(state.selectedBoxIdx, state.boxes.length - 1);
+          renderCropCanvas();
+          renderBoxList();
+        }
+      }
+    });
+
+    function getCanvasMousePos(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      const sx = canvas.width / rect.width;
+      const sy = canvas.height / rect.height;
+      return {
+        cx: (e.clientX - rect.left) * sx,
+        cy: (e.clientY - rect.top) * sy,
+      };
+    }
+
+    cropCanvas.addEventListener("mousedown", (e) => {
+      if (!state.imgObj) return;
+      const { cx, cy } = getCanvasMousePos(cropCanvas, e);
+      const s = imgToCanvasScale();
+      const ix = cx / s;
+      const iy = cy / s;
+
+      if (state.drawMode || e.shiftKey) {
+        const newBox = {
+          x: Math.round(ix),
+          y: Math.round(iy),
+          w: 1,
+          h: 1,
+          name: `animal_pose${state.boxes.length + 1}`,
+        };
+        state.boxes.push(newBox);
+        state.selectedBoxIdx = state.boxes.length - 1;
+        state.dragState = { type: "draw", boxIdx: state.selectedBoxIdx, startIx: ix, startIy: iy };
+        renderCropCanvas();
+        return;
+      }
+
+      // Check corner handles first (topmost selected box first)
+      const order = [];
+      if (state.selectedBoxIdx >= 0) order.push(state.selectedBoxIdx);
+      for (let i = state.boxes.length - 1; i >= 0; i--) {
+        if (i !== state.selectedBoxIdx) order.push(i);
+      }
+
+      for (const idx of order) {
+        const handles = getHandlesCanvas(state.boxes[idx], s);
+        for (const [hKey, pt] of Object.entries(handles)) {
+          if (Math.abs(cx - pt.x) <= 9 && Math.abs(cy - pt.y) <= 9) {
+            state.selectedBoxIdx = idx;
+            state.dragState = {
+              type: "resize",
+              handle: hKey,
+              boxIdx: idx,
+              startIx: ix,
+              startIy: iy,
+              orig: { ...state.boxes[idx] },
+            };
+            renderCropCanvas();
+            renderBoxList();
+            return;
+          }
+        }
+      }
+
+      // Check box body hit
+      for (const idx of order) {
+        const b = state.boxes[idx];
+        if (ix >= b.x && ix <= b.x + b.w && iy >= b.y && iy <= b.y + b.h) {
+          state.selectedBoxIdx = idx;
+          state.dragState = {
+            type: "move",
+            boxIdx: idx,
+            startIx: ix,
+            startIy: iy,
+            orig: { ...b },
+          };
+          renderCropCanvas();
+          renderBoxList();
+          return;
+        }
+      }
+
+      // Click on empty area -> start drawing new box
+      const newBox = {
+        x: Math.round(ix),
+        y: Math.round(iy),
+        w: 1,
+        h: 1,
+        name: `animal_pose${state.boxes.length + 1}`,
+      };
+      state.boxes.push(newBox);
+      state.selectedBoxIdx = state.boxes.length - 1;
+      state.dragState = { type: "draw", boxIdx: state.selectedBoxIdx, startIx: ix, startIy: iy };
+      renderCropCanvas();
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!state.dragState || !state.imgObj) return;
+      const { cx, cy } = getCanvasMousePos(cropCanvas, e);
+      const s = imgToCanvasScale();
+      const ix = Math.max(0, Math.min(state.imgW, cx / s));
+      const iy = Math.max(0, Math.min(state.imgH, cy / s));
+      const d = state.dragState;
+      const box = state.boxes[d.boxIdx];
+      if (!box) return;
+
+      if (d.type === "draw") {
+        box.x = Math.round(Math.min(d.startIx, ix));
+        box.y = Math.round(Math.min(d.startIy, iy));
+        box.w = Math.max(1, Math.round(Math.abs(ix - d.startIx)));
+        box.h = Math.max(1, Math.round(Math.abs(iy - d.startIy)));
+      } else if (d.type === "move") {
+        const dx = Math.round(ix - d.startIx);
+        const dy = Math.round(iy - d.startIy);
+        box.x = Math.max(0, Math.min(state.imgW - d.orig.w, d.orig.x + dx));
+        box.y = Math.max(0, Math.min(state.imgH - d.orig.h, d.orig.y + dy));
+      } else if (d.type === "resize") {
+        let x1 = d.orig.x;
+        let y1 = d.orig.y;
+        let x2 = d.orig.x + d.orig.w;
+        let y2 = d.orig.y + d.orig.h;
+        const minSide = 16;
+        if (d.handle.includes("l")) x1 = Math.min(x2 - minSide, Math.round(ix));
+        if (d.handle.includes("r")) x2 = Math.max(x1 + minSide, Math.round(ix));
+        if (d.handle.includes("t")) y1 = Math.min(y2 - minSide, Math.round(iy));
+        if (d.handle.includes("b")) y2 = Math.max(y1 + minSide, Math.round(iy));
+        Object.assign(box, clampBox({ ...box, x: x1, y: y1, w: x2 - x1, h: y2 - y1 }));
+      }
+      renderCropCanvas();
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!state.dragState) return;
+      const d = state.dragState;
+      state.dragState = null;
+      if (d.type === "draw") {
+        const b = state.boxes[d.boxIdx];
+        if (!b || b.w < 16 || b.h < 16) {
+          state.boxes.splice(d.boxIdx, 1);
+          state.selectedBoxIdx = state.boxes.length - 1;
+        } else {
+          state.boxes[d.boxIdx] = clampBox(b);
+          state.drawMode = false;
+        }
+      }
+      renderCropCanvas();
+      renderBoxList();
+    });
+
+    savePosesBtn.addEventListener("click", async () => {
+      if (!state.boxes.length) return;
+      savePosesBtn.disabled = true;
+      showBanner(tab1Status, "info", "Đang cắt, tách nền và chuẩn hóa về 1024×1024 PNG...");
+      try {
+        const fd = new FormData();
+        const bgMode = getSelectedBgMode();
+        fd.append("boxes", JSON.stringify(state.boxes));
+        fd.append("bg_mode", bgMode);
+        fd.append("skip_rembg", String(bgMode === "keep"));
+        fd.append("tolerance", tab1ToleranceRange.value);
+        fd.append("anti_alias_edge", String(antiAliasEdgeCheckbox.checked));
+        fd.append("fill_interior_holes", String(fillInteriorHolesCheckbox.checked));
+        if (state.imageId) fd.append("image_id", state.imageId);
+        else if (state.currentFile) fd.append("file", state.currentFile);
+
+        const res = await fetch("/api/save-poses", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không lưu được tư thế.");
+
+        const names = (data.saved || []).map(x => x.filename).join(", ");
+        const warnPart = data.errors && data.errors.length ? ` (Bỏ qua: ${data.errors.join("; ")})` : "";
+        showBanner(
+          tab1Status,
+          "success",
+          `Đã lưu đồng bộ vào 00_Pose_Library/ & _originals/: ${names}${warnPart}`
+        );
+        loadPoseLibrary();
+      } catch (err) {
+        showBanner(tab1Status, "error", err.message || "Lỗi khi lưu tư thế.");
+      } finally {
+        updateTab1Buttons();
+      }
+    });
+
+    // ---------------- TAB 2: Pose Library & Google Flow 16:9 ----------------
+    async function loadPoseLibrary() {
+      try {
+        const res = await fetch("/api/poses");
+        const data = await res.json();
+        state.poses = data.poses || [];
+        renderPoseLibrary();
+        // Preload images for canvas preview
+        state.poses.forEach(p => {
+          if (!state.poseImageMap.has(p.url)) {
+            const img = new Image();
+            img.onload = () => {
+              renderFlowCanvas();
+              renderZoomCanvas();
+            };
+            img.src = p.url;
+            state.poseImageMap.set(p.url, img);
+          }
+        });
+        updateUndoButton();
+        renderZoomCanvas();
+        updateFilenamePreview();
+      } catch (err) {
+        showBanner(tab2Status, "error", "Không tải được danh sách ảnh trong Kho Tư Thế.");
+      }
+    }
+
+    function renderPoseLibrary() {
+      poseLibraryGrid.innerHTML = "";
+      if (!state.poses.length) {
+        poseLibraryGrid.innerHTML = '<div class="hint-text" style="grid-column:1/-1;">Kho Tư Thế đang trống. Hãy cắt ảnh ở Tab 1 trước.</div>';
+        return;
+      }
+      state.poses.forEach(pose => {
+        const card = document.createElement("div");
+        card.className = "pose-card";
+        card.title = `Bấm để đưa ${pose.filename} vào Slot ${state.activeSlotIdx + 1}`;
+        card.addEventListener("click", (e) => {
+          if (e.target.classList.contains("icon-btn")) return;
+          assignPoseToActiveSlot(pose.filename);
+        });
+
+        const img = document.createElement("img");
+        img.className = "pose-thumb";
+        img.src = pose.url;
+        img.alt = pose.filename;
+
+        const meta = document.createElement("div");
+        meta.className = "pose-meta";
+        const span = document.createElement("span");
+        span.className = "pose-name";
+        span.textContent = pose.stem;
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "icon-btn";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", async () => {
+          await deletePoseFile(pose.filename);
+        });
+
+        meta.appendChild(span);
+        meta.appendChild(delBtn);
+        card.appendChild(img);
+        card.appendChild(meta);
+        poseLibraryGrid.appendChild(card);
+      });
+    }
+
+    async function deletePoseFile(filename) {
+      try {
+        const res = await fetch(`/api/poses/${encodeURIComponent(filename)}`, { method: "DELETE" });
+        if (!res.ok) throw new Error("Xóa thất bại");
+        state.slots.forEach(s => {
+          if (s.filename === filename) s.filename = null;
+        });
+        await loadPoseLibrary();
+        renderSlotControls();
+        renderFlowCanvas();
+        renderZoomCanvas();
+        updateUndoButton();
+        updateFilenamePreview();
+      } catch (err) {
+        showBanner(tab2Status, "error", `Không xóa được ${filename}.`);
+      }
+    }
+
+    function getSelectedTemplateObj() {
+      const tid = actionSelect.value;
+      const list = state.promptsLib.templates || [];
+      return list.find(t => t.id === tid) || list[0] || null;
+    }
+
+    function lookupAnimalDescription(animalKey) {
+      const map = state.promptsLib.animal_descriptions || {};
+      return map[animalKey] || `the cute cartoon ${animalKey.replace(/_/g, " ")}`;
+    }
+
+    function refreshSlotAutoDescriptions() {
+      const actionSlug = getEffectiveActionSlug();
+      state.slots.forEach(slot => {
+        if (!slot.filename) {
+          slot.description = "";
+          return;
+        }
+        if (!slot.description || !slot.description.trim()) {
+          const key = extractAnimalNameJs(slot.filename, actionSlug);
+          slot.description = lookupAnimalDescription(key);
+        }
+      });
+    }
+
+    function renderPromptFromLibrary() {
+      const tplObj = getSelectedTemplateObj();
+      if (!tplObj) return "";
+      const count = MODE_SPECS[state.mode].count;
+      const actionSlug = getEffectiveActionSlug();
+      const whiteBg = Boolean(whiteBgCheckbox.checked);
+
+      let countAnimals = "the cartoon animal";
+      let exactCountAnimals = "the exact cartoon animal";
+      let columnRule = "The animal stays strictly centered in place without drifting";
+      if (count === 2) {
+        countAnimals = "both cartoon animals";
+        exactCountAnimals = "the exact two cartoon animals";
+        columnRule = "Both animals stay strictly separated in their own columns without touching or drifting";
+      } else if (count === 3) {
+        countAnimals = "all three cartoon animals";
+        exactCountAnimals = "the exact three cartoon animals";
+        columnRule = "All three animals stay strictly separated in their own columns without touching or drifting";
+      }
+
+      const descs = [];
+      for (let i = 0; i < count; i++) {
+        const slot = state.slots[i];
+        if (slot.description && slot.description.trim()) {
+          descs.push(slot.description.trim());
+        } else if (slot.filename) {
+          const k = extractAnimalNameJs(slot.filename, actionSlug);
+          descs.push(lookupAnimalDescription(k));
+        } else {
+          descs.push(`the cartoon animal ${i + 1}`);
+        }
+      }
+
+      let animalsPositioned = `${descs[0]} in the center`;
+      if (count === 2) {
+        animalsPositioned = `${descs[0]} on the left, ${descs[1]} on the right`;
+      } else if (count === 3) {
+        animalsPositioned = `${descs[0]} on the left, ${descs[1]} in the center, ${descs[2]} on the right`;
+      }
+
+      const bgColor = whiteBg
+        ? "pure solid flat white background #FFFFFF"
+        : "solid flat neutral gray background #808080";
+      const bgMargin = whiteBg ? "white margins" : "neutral gray margins";
+
+      return String(tplObj.template || "")
+        .split("{count_animals}").join(countAnimals)
+        .split("{exact_count_animals}").join(exactCountAnimals)
+        .split("{animals_positioned}").join(animalsPositioned)
+        .split("{column_rule}").join(columnRule)
+        .split("{bg_color}").join(bgColor)
+        .split("{bg_margin}").join(bgMargin);
+    }
+
+    function updatePromptPreviewIfAuto() {
+      if (state.promptManuallyEdited) return;
+      promptOutput.value = renderPromptFromLibrary();
+    }
+
+    async function saveAnimalDescriptionToServer(animalKey, desc, showMsgInTab3 = false) {
+      try {
+        const res = await fetch("/api/prompts/animal-description", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ animal_key: animalKey, description: desc }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không lưu được mô tả.");
+        state.promptsLib = data.library;
+        renderAnimalDescList();
+        if (showMsgInTab3) {
+          showBanner(tab3Status, "success", `Đã lưu mô tả cho '${data.animal_key}'.`);
+        }
+      } catch (err) {
+        if (showMsgInTab3) showBanner(tab3Status, "error", err.message);
+      }
+    }
+
+    async function loadPromptsLibrary() {
+      try {
+        const res = await fetch("/api/prompts");
+        if (!res.ok) return;
+        const data = await res.json();
+        state.promptsLib = data;
+        populateActionSelect();
+        refreshSlotAutoDescriptions();
+        renderSlotControls();
+        updateFilenamePreview();
+        updatePromptPreviewIfAuto();
+        renderPromptManager();
+      } catch (err) {
+        console.warn("Failed to load prompts_library.json", err);
+      }
+    }
+
+    function populateActionSelect() {
+      const prevVal = actionSelect.value;
+      const list = state.promptsLib.templates || [];
+      actionSelect.innerHTML = "";
+      list.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.dataset.actionCode = t.action_code;
+        opt.textContent = `${t.label} [${t.action_code}]`;
+        actionSelect.appendChild(opt);
+      });
+      if (prevVal && list.some(t => t.id === prevVal)) {
+        actionSelect.value = prevVal;
+      } else if (list.some(t => t.id === "walk_rear_34")) {
+        actionSelect.value = "walk_rear_34";
+      } else if (list.length > 0) {
+        actionSelect.value = list[0].id;
+      }
+    }
+
+    function assignPoseToActiveSlot(filename) {
+      const count = MODE_SPECS[state.mode].count;
+      const idx = Math.min(state.activeSlotIdx, count - 1);
+      state.slots[idx].filename = filename;
+      const key = extractAnimalNameJs(filename, getEffectiveActionSlug());
+      state.slots[idx].description = lookupAnimalDescription(key);
+      // Advance active slot if next slot is empty for faster workflow
+      for (let i = 0; i < count; i++) {
+        if (!state.slots[i].filename) {
+          state.activeSlotIdx = i;
+          break;
+        }
+      }
+      renderSlotControls();
+      renderFlowCanvas();
+      renderZoomCanvas();
+      updateUndoButton();
+      updateFilenamePreview();
+      updatePromptPreviewIfAuto();
+    }
+
+    function renderSlotControls() {
+      const count = MODE_SPECS[state.mode].count;
+      slotControlsEl.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const slot = state.slots[i];
+        const box = document.createElement("div");
+        box.className = "slot-box" + (i === state.activeSlotIdx ? " active" : "");
+        box.addEventListener("click", (e) => {
+          if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+          state.activeSlotIdx = i;
+          renderSlotControls();
+          renderFlowCanvas();
+          renderZoomCanvas();
+          updateUndoButton();
+        });
+
+        const head = document.createElement("div");
+        head.className = "slot-head";
+        head.innerHTML = `<span>Slot ${i + 1}: <span style="color:var(--accent);">${slot.filename || "(Chưa chọn)"}</span></span>`;
+
+        const headBtns = document.createElement("div");
+        headBtns.style.display = "flex";
+        headBtns.style.gap = "4px";
+
+        const resetBtn = document.createElement("button");
+        resetBtn.className = "btn";
+        resetBtn.style.padding = "3px 8px";
+        resetBtn.style.fontSize = "11px";
+        resetBtn.textContent = "Đặt lại";
+        resetBtn.addEventListener("click", () => {
+          slot.scale = 1.0;
+          slot.offsetY = 0;
+          renderSlotControls();
+          renderFlowCanvas();
+        });
+
+        const clearBtn = document.createElement("button");
+        clearBtn.className = "icon-btn";
+        clearBtn.textContent = "Bỏ";
+        clearBtn.addEventListener("click", () => {
+          slot.filename = null;
+          slot.description = "";
+          state.activeSlotIdx = i;
+          renderSlotControls();
+          renderFlowCanvas();
+          renderZoomCanvas();
+          updateUndoButton();
+          updateFilenamePreview();
+          updatePromptPreviewIfAuto();
+        });
+
+        headBtns.appendChild(resetBtn);
+        headBtns.appendChild(clearBtn);
+        head.appendChild(headBtns);
+
+        const scaleRow = document.createElement("div");
+        scaleRow.className = "slider-row";
+        const scaleVal = document.createElement("span");
+        scaleVal.textContent = `${Math.round(slot.scale * 100)}%`;
+        const scaleInput = document.createElement("input");
+        scaleInput.type = "range";
+        scaleInput.min = "75";
+        scaleInput.max = "120";
+        scaleInput.value = String(Math.round(slot.scale * 100));
+        scaleInput.addEventListener("input", () => {
+          slot.scale = Number(scaleInput.value) / 100;
+          scaleVal.textContent = `${scaleInput.value}%`;
+          renderFlowCanvas();
+        });
+        scaleRow.innerHTML = "<span>Tỷ lệ:</span>";
+        scaleRow.appendChild(scaleInput);
+        scaleRow.appendChild(scaleVal);
+
+        const yRow = document.createElement("div");
+        yRow.className = "slider-row";
+        const yVal = document.createElement("span");
+        yVal.textContent = `${Math.round(slot.offsetY)}px`;
+        const yInput = document.createElement("input");
+        yInput.type = "range";
+        yInput.min = "-220";
+        yInput.max = "220";
+        yInput.value = String(Math.round(slot.offsetY));
+        yInput.addEventListener("input", () => {
+          slot.offsetY = Number(yInput.value);
+          yVal.textContent = `${Math.round(slot.offsetY)}px`;
+          renderFlowCanvas();
+        });
+        yRow.innerHTML = "<span>Lên / xuống:</span>";
+        yRow.appendChild(yInput);
+        yRow.appendChild(yVal);
+
+        const descRow = document.createElement("div");
+        descRow.className = "slider-row";
+        descRow.style.gridTemplateColumns = "92px 1fr";
+        const descInput = document.createElement("input");
+        descInput.type = "text";
+        descInput.placeholder = "Mô tả EN (vd: the wild boar)";
+        descInput.style.padding = "5px 8px";
+        descInput.style.fontSize = "12px";
+        descInput.value = slot.description || "";
+        descInput.addEventListener("input", () => {
+          slot.description = descInput.value;
+          updatePromptPreviewIfAuto();
+        });
+        descInput.addEventListener("blur", () => {
+          if (!slot.filename) return;
+          const trimmed = descInput.value.trim();
+          const key = extractAnimalNameJs(slot.filename, getEffectiveActionSlug());
+          const savedDesc = (state.promptsLib.animal_descriptions || {})[key] || "";
+          if (trimmed && trimmed !== savedDesc) {
+            saveAnimalDescriptionToServer(key, trimmed, false);
+          }
+        });
+        descRow.innerHTML = "<span>Mô tả (EN):</span>";
+        descRow.appendChild(descInput);
+
+        box.appendChild(head);
+        box.appendChild(scaleRow);
+        box.appendChild(yRow);
+        box.appendChild(descRow);
+        slotControlsEl.appendChild(box);
+      }
+    }
+
+    function extractAnimalNameJs(filename, actionSlug) {
+      let stem = filename.replace(/\.png$/i, "").toLowerCase();
+      if (actionSlug && stem.endsWith("_" + actionSlug)) {
+        const cand = stem.slice(0, -(actionSlug.length + 1)).replace(/^[_-]+|[_-]+$/g, "");
+        if (cand) return cand;
+      }
+      const parts = stem.split("_").filter(Boolean);
+      if (parts.length >= 2) {
+        const last = parts[parts.length - 1];
+        if (KNOWN_POSES.has(last) || /^pose\d*$/.test(last) || parts.length === 2) {
+          return parts.slice(0, -1).join("_");
+        }
+      }
+      return stem || "animal";
+    }
+
+    function getEffectiveActionSlug() {
+      const custom = customActionInput.value.trim();
+      const tpl = getSelectedTemplateObj();
+      const raw = custom || (tpl ? tpl.action_code : "") || actionSelect.value || "idle";
+      return raw.toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "idle";
+    }
+
+    function updateFilenamePreview() {
+      const count = MODE_SPECS[state.mode].count;
+      const actionSlug = getEffectiveActionSlug();
+      const names = [];
+      for (let i = 0; i < count; i++) {
+        const fn = state.slots[i].filename;
+        names.push(fn ? extractAnimalNameJs(fn, actionSlug) : `con${i + 1}`);
+      }
+      filenamePreview.textContent = `${count}slot__${names.join("_")}__${actionSlug}.png`;
+    }
+
+    function renderFlowCanvas() {
+      const cw = flowCanvas.width;  // 960 (= 1920 * 0.5)
+      const ch = flowCanvas.height; // 540 (= 1080 * 0.5)
+      const scaleView = cw / 1920;  // 0.5
+      const spec = MODE_SPECS[state.mode];
+
+      // Solid background (#808080 or #FFFFFF)
+      flowCtx.fillStyle = whiteBgCheckbox.checked ? "#FFFFFF" : "#808080";
+      flowCtx.fillRect(0, 0, cw, ch);
+
+      for (let i = 0; i < spec.count; i++) {
+        const slotX0 = i * spec.slotW * scaleView;
+        const slotW = spec.slotW * scaleView;
+        const slot = state.slots[i];
+
+        // Clip inside slot so neighboring slots never overlap
+        flowCtx.save();
+        flowCtx.beginPath();
+        flowCtx.rect(slotX0, 0, slotW, ch);
+        flowCtx.clip();
+
+        if (slot.filename) {
+          const poseMeta = state.poses.find(p => p.filename === slot.filename);
+          const img = poseMeta ? state.poseImageMap.get(poseMeta.url) : null;
+          if (img && img.complete && img.naturalWidth > 0) {
+            const drawSize = spec.blockSize * slot.scale * scaleView;
+            const cx = slotX0 + slotW / 2;
+            const cy = ch / 2 + slot.offsetY * scaleView;
+            flowCtx.drawImage(img, cx - drawSize / 2, cy - drawSize / 2, drawSize, drawSize);
+          }
+        }
+        flowCtx.restore();
+
+        // Preview-only dashed slot border, safe square box, and baseline y=85%
+        flowCtx.save();
+        if (i > 0) {
+          flowCtx.setLineDash([8, 6]);
+          flowCtx.strokeStyle = "rgba(255,255,255,0.65)";
+          flowCtx.lineWidth = 1.5;
+          flowCtx.beginPath();
+          flowCtx.moveTo(slotX0, 0);
+          flowCtx.lineTo(slotX0, ch);
+          flowCtx.stroke();
+        }
+
+        const safeBox = spec.blockSize * scaleView;
+        const bx = slotX0 + (slotW - safeBox) / 2;
+        const by = (ch - safeBox) / 2;
+        flowCtx.setLineDash([6, 5]);
+        flowCtx.strokeStyle = i === state.activeSlotIdx ? "#38bdf8" : "rgba(255,255,255,0.45)";
+        flowCtx.lineWidth = i === state.activeSlotIdx ? 2.5 : 1.2;
+        flowCtx.strokeRect(bx, by, safeBox, safeBox);
+
+        // Baseline y = 85% helper line
+        const baselineY = by + safeBox * 0.85 + slot.offsetY * scaleView;
+        flowCtx.setLineDash([4, 4]);
+        flowCtx.strokeStyle = "rgba(34, 197, 94, 0.7)";
+        flowCtx.lineWidth = 1.2;
+        flowCtx.beginPath();
+        flowCtx.moveTo(slotX0 + 12, baselineY);
+        flowCtx.lineTo(slotX0 + slotW - 12, baselineY);
+        flowCtx.stroke();
+
+        flowCtx.setLineDash([]);
+        flowCtx.fillStyle = i === state.activeSlotIdx ? "#38bdf8" : "rgba(255,255,255,0.85)";
+        flowCtx.font = "700 13px Segoe UI, sans-serif";
+        flowCtx.fillText(`Slot ${i + 1}`, slotX0 + 12, 22);
+        flowCtx.restore();
+      }
+    }
+
+    function getActiveSlotFilename() {
+      const count = MODE_SPECS[state.mode].count;
+      const idx = Math.min(state.activeSlotIdx, count - 1);
+      return state.slots[idx] ? state.slots[idx].filename : null;
+    }
+
+    function updateUndoButton() {
+      const fn = getActiveSlotFilename();
+      const poseMeta = fn ? state.poses.find(p => p.filename === fn) : null;
+      const count = poseMeta ? (poseMeta.undo_count || 0) : 0;
+      undoPoseBtn.textContent = `↩️ Hoàn tác (${count})`;
+      undoPoseBtn.disabled = !fn || count <= 0 || state.tab2Busy;
+    }
+
+    function updateFlowCursor() {
+      const cursor = state.tab2Tool === "select" ? "ns-resize" : "crosshair";
+      flowCanvas.style.cursor = cursor;
+      zoomCanvas.style.cursor = state.tab2Tool === "select" ? "default" : "crosshair";
+    }
+
+    function renderZoomCanvas() {
+      if (state.zoomLevel <= 1) {
+        zoomWrap.classList.remove("show");
+        return;
+      }
+      zoomWrap.classList.add("show");
+      const count = MODE_SPECS[state.mode].count;
+      const idx = Math.min(state.activeSlotIdx, count - 1);
+      const fn = getActiveSlotFilename();
+      const size = 512 * (state.zoomLevel === 3 ? 3 : 2);
+      if (zoomCanvas.width !== size || zoomCanvas.height !== size) {
+        zoomCanvas.width = size;
+        zoomCanvas.height = size;
+      }
+      zoomTitle.textContent = fn
+        ? `Phóng to Slot ${idx + 1} (${state.zoomLevel}x): ${fn}`
+        : `Phóng to Slot ${idx + 1} (${state.zoomLevel}x): Chưa có ảnh`;
+
+      zoomCtx.fillStyle = whiteBgCheckbox.checked ? "#FFFFFF" : "#808080";
+      zoomCtx.fillRect(0, 0, size, size);
+      if (!fn) return;
+      const poseMeta = state.poses.find(p => p.filename === fn);
+      const img = poseMeta ? state.poseImageMap.get(poseMeta.url) : null;
+      if (img && img.complete && img.naturalWidth > 0) {
+        zoomCtx.drawImage(img, 0, 0, size, size);
+      }
+    }
+
+    async function applyUpdatedPoseUrl(filename, newUrl, undoRemaining) {
+      const poseMeta = state.poses.find(p => p.filename === filename);
+      if (poseMeta) {
+        poseMeta.url = newUrl;
+        poseMeta.undo_count = undoRemaining;
+      }
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          state.poseImageMap.set(newUrl, img);
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = newUrl;
+      });
+      renderPoseLibrary();
+      renderFlowCanvas();
+      renderZoomCanvas();
+      updateUndoButton();
+    }
+
+    async function runOneClickFix(filename, pxX, pxY) {
+      if (!filename || state.tab2Busy) return;
+      const endpoint = state.tab2Tool === "restore" ? "magic-restore" : "magic-erase";
+      state.tab2Busy = true;
+      updateUndoButton();
+      try {
+        const res = await fetch(`/api/poses/${encodeURIComponent(filename)}/${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            x: pxX,
+            y: pxY,
+            tolerance: Number(tab2ToleranceRange.value),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || "Không thể xử lý vùng vừa chọn.");
+        }
+        if (data.noop) {
+          showBanner(tab2Status, "info", data.message);
+        } else {
+          await applyUpdatedPoseUrl(filename, data.url, data.undo_remaining || 0);
+          showBanner(tab2Status, "success", data.message);
+        }
+      } catch (err) {
+        showBanner(tab2Status, "warn", err.message || "Lỗi khi sửa vùng vừa bấm.");
+      } finally {
+        state.tab2Busy = false;
+        updateUndoButton();
+      }
+    }
+
+    async function undoActivePose() {
+      const fn = getActiveSlotFilename();
+      if (!fn || state.tab2Busy) return;
+      state.tab2Busy = true;
+      updateUndoButton();
+      try {
+        const res = await fetch(`/api/poses/${encodeURIComponent(fn)}/undo`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không thể hoàn tác.");
+        await applyUpdatedPoseUrl(fn, data.url, data.undo_remaining || 0);
+        showBanner(tab2Status, "info", data.message);
+      } catch (err) {
+        showBanner(tab2Status, "warn", err.message || "Không còn bước để hoàn tác.");
+      } finally {
+        state.tab2Busy = false;
+        updateUndoButton();
+      }
+    }
+
+    toolBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tab2Tool = btn.dataset.tool;
+        toolBtns.forEach(b => b.classList.toggle("active", b.dataset.tool === state.tab2Tool));
+        updateFlowCursor();
+      });
+    });
+
+    zoomSlotBtn.addEventListener("click", () => {
+      state.zoomLevel = state.zoomLevel === 1 ? 2 : (state.zoomLevel === 2 ? 3 : 1);
+      zoomSlotBtn.textContent = `🔍 Zoom Slot: ${state.zoomLevel}x`;
+      zoomSlotBtn.classList.toggle("toggle-on", state.zoomLevel > 1);
+      renderZoomCanvas();
+    });
+
+    undoPoseBtn.addEventListener("click", undoActivePose);
+
+    window.addEventListener("keydown", (e) => {
+      if (state.tab === "tab2" && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        if (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          e.preventDefault();
+          undoActivePose();
+        }
+      }
+    });
+
+    zoomCanvas.addEventListener("mousedown", (e) => {
+      if (state.tab2Tool === "select") {
+        showBanner(tab2Status, "info", "Hãy chọn '✨ Khôi phục 1-Click' hoặc '🧹 Xóa lỗ nền 1-Click' rồi bấm vào khung phóng to.");
+        return;
+      }
+      const fn = getActiveSlotFilename();
+      if (!fn) {
+        showBanner(tab2Status, "warn", "Slot đang chọn chưa có ảnh.");
+        return;
+      }
+      const poseMeta = state.poses.find(p => p.filename === fn);
+      const img = poseMeta ? state.poseImageMap.get(poseMeta.url) : null;
+      if (!img || !img.naturalWidth) return;
+
+      const { cx, cy } = getCanvasMousePos(zoomCanvas, e);
+      const pxX = Math.max(0, Math.min(img.naturalWidth - 1, Math.floor((cx / zoomCanvas.width) * img.naturalWidth)));
+      const pxY = Math.max(0, Math.min(img.naturalHeight - 1, Math.floor((cy / zoomCanvas.height) * img.naturalHeight)));
+      runOneClickFix(fn, pxX, pxY);
+    });
+
+    flowCanvas.addEventListener("mousedown", (e) => {
+      const { cx, cy } = getCanvasMousePos(flowCanvas, e);
+      const spec = MODE_SPECS[state.mode];
+      const count = spec.count;
+      const slotWidthView = flowCanvas.width / count;
+      const idx = Math.max(0, Math.min(count - 1, Math.floor(cx / slotWidthView)));
+      state.activeSlotIdx = idx;
+      renderSlotControls();
+      renderFlowCanvas();
+      renderZoomCanvas();
+      updateUndoButton();
+
+      if (state.tab2Tool === "select") {
+        state.flowDrag = { idx, startY: cy, origOffsetY: state.slots[idx].offsetY };
+        return;
+      }
+
+      const slot = state.slots[idx];
+      if (!slot || !slot.filename) {
+        showBanner(tab2Status, "warn", `Slot ${idx + 1} chưa có ảnh để chỉnh sửa.`);
+        return;
+      }
+      const poseMeta = state.poses.find(p => p.filename === slot.filename);
+      const img = poseMeta ? state.poseImageMap.get(poseMeta.url) : null;
+      if (!img || !img.naturalWidth) return;
+
+      const scaleView = flowCanvas.width / 1920;
+      const slotX0 = idx * spec.slotW * scaleView;
+      const slotW = spec.slotW * scaleView;
+      const drawSize = spec.blockSize * slot.scale * scaleView;
+      const imgLeft = slotX0 + slotW / 2 - drawSize / 2;
+      const imgTop = flowCanvas.height / 2 + slot.offsetY * scaleView - drawSize / 2;
+
+      const normX = (cx - imgLeft) / drawSize;
+      const normY = (cy - imgTop) / drawSize;
+      if (normX < 0 || normX >= 1 || normY < 0 || normY >= 1) {
+        showBanner(tab2Status, "info", "Hãy bấm trực tiếp lên vùng ảnh con vật bên trong Slot (hoặc bật Zoom Slot 2x/3x).");
+        return;
+      }
+      const pxX = Math.max(0, Math.min(img.naturalWidth - 1, Math.floor(normX * img.naturalWidth)));
+      const pxY = Math.max(0, Math.min(img.naturalHeight - 1, Math.floor(normY * img.naturalHeight)));
+      runOneClickFix(slot.filename, pxX, pxY);
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!state.flowDrag) return;
+      const { cy } = getCanvasMousePos(flowCanvas, e);
+      const dyFullPx = (cy - state.flowDrag.startY) * 2; // 960x540 -> 1920x1080
+      const nextY = Math.max(-220, Math.min(220, Math.round(state.flowDrag.origOffsetY + dyFullPx)));
+      state.slots[state.flowDrag.idx].offsetY = nextY;
+      renderFlowCanvas();
+      renderSlotControls();
+    });
+
+    window.addEventListener("mouseup", () => {
+      state.flowDrag = null;
+    });
+
+    modePills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        state.mode = pill.dataset.mode;
+        modePills.forEach(p => p.classList.toggle("active", p.dataset.mode === state.mode));
+        const count = MODE_SPECS[state.mode].count;
+        if (state.activeSlotIdx >= count) state.activeSlotIdx = 0;
+        renderSlotControls();
+        renderFlowCanvas();
+        renderZoomCanvas();
+        updateUndoButton();
+        updateFilenamePreview();
+        updatePromptPreviewIfAuto();
+      });
+    });
+
+    actionSelect.addEventListener("change", () => {
+      updateFilenamePreview();
+      updatePromptPreviewIfAuto();
+    });
+    customActionInput.addEventListener("input", () => {
+      updateFilenamePreview();
+      updatePromptPreviewIfAuto();
+    });
+    whiteBgCheckbox.addEventListener("change", () => {
+      renderFlowCanvas();
+      renderZoomCanvas();
+      updatePromptPreviewIfAuto();
+    });
+    promptOutput.addEventListener("input", () => {
+      state.promptManuallyEdited = true;
+    });
+    resetPromptBtn.addEventListener("click", () => {
+      state.promptManuallyEdited = false;
+      updatePromptPreviewIfAuto();
+      showBanner(tab2Status, "info", "Đã nạp lại prompt mới nhất từ mẫu.");
+    });
+    reloadPosesBtn.addEventListener("click", loadPoseLibrary);
+
+    async function copyTextToClipboard(text) {
+      if (!text) return false;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    copyPromptBtn.addEventListener("click", async () => {
+      const ok = await copyTextToClipboard(promptOutput.value);
+      showBanner(
+        tab2Status,
+        ok ? "success" : "warn",
+        ok ? "Đã copy prompt vào clipboard!" : "Trình duyệt chặn copy tự động, hãy bôi đen và Ctrl+C."
+      );
+    });
+
+    exportFlowBtn.addEventListener("click", async () => {
+      const count = MODE_SPECS[state.mode].count;
+      const tplObj = getSelectedTemplateObj();
+      const currentPromptText = promptOutput.value.trim();
+      const payload = {
+        mode: state.mode,
+        action: tplObj ? tplObj.action_code : getEffectiveActionSlug(),
+        custom_action: customActionInput.value.trim(),
+        template_id: tplObj ? tplObj.id : null,
+        white_bg: Boolean(whiteBgCheckbox.checked),
+        slots: state.slots.slice(0, count).map(s => ({
+          filename: s.filename,
+          scale: s.scale,
+          offset_y: s.offsetY,
+          description: s.description ? s.description.trim() : null,
+        })),
+      };
+
+      exportFlowBtn.disabled = true;
+      const bgLabel = payload.white_bg ? "#FFFFFF" : "#808080";
+      showBanner(tab2Status, "info", `Đang xuất ảnh 1920×1080 nền phẳng ${bgLabel}...`);
+      try {
+        const res = await fetch("/api/export-flow", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không xuất được ảnh 16:9.");
+
+        const textToCopy = currentPromptText || data.prompt || "";
+        if (!currentPromptText) {
+          promptOutput.value = textToCopy;
+        }
+        const copied = await copyTextToClipboard(textToCopy);
+        showBanner(
+          tab2Status,
+          "success",
+          `Đã xuất ${data.filename} (${data.width}×${data.height}px) vào 00_Flow_Inputs/` +
+            (copied ? " và copy Prompt vào clipboard!" : ". Hãy bấm Copy lại Prompt nếu cần.")
+        );
+      } catch (err) {
+        showBanner(tab2Status, "error", err.message || "Lỗi khi xuất ảnh 16:9.");
+      } finally {
+        exportFlowBtn.disabled = false;
+      }
+    });
+
+    // ---------------- TAB 3: PROMPT LIBRARY MANAGER ----------------
+    function renderPromptManager() {
+      renderTemplateList();
+      renderAnimalDescList();
+    }
+
+    function loadTemplateIntoEditor(tpl) {
+      if (!tpl) {
+        state.editingTemplateId = "";
+        tplEditorTitle.textContent = "Thêm mẫu Prompt mới";
+        tplEditingIdBadge.textContent = "new";
+        tplLabelInput.value = "";
+        tplActionCodeInput.value = "";
+        tplBodyInput.value = "";
+      } else {
+        state.editingTemplateId = tpl.id;
+        tplEditorTitle.textContent = `Chỉnh sửa: ${tpl.label}`;
+        tplEditingIdBadge.textContent = tpl.id;
+        tplLabelInput.value = tpl.label || "";
+        tplActionCodeInput.value = tpl.action_code || "";
+        tplBodyInput.value = tpl.template || "";
+      }
+      renderTemplateList();
+    }
+
+    function renderTemplateList() {
+      const list = state.promptsLib.templates || [];
+      templateListEl.innerHTML = "";
+      if (!list.length) {
+        templateListEl.innerHTML = '<div class="hint-text">Chưa có mẫu prompt nào.</div>';
+        return;
+      }
+      list.forEach(tpl => {
+        const item = document.createElement("div");
+        item.className = "tpl-item" + (tpl.id === state.editingTemplateId ? " active" : "");
+        item.addEventListener("click", (e) => {
+          if (e.target.tagName === "BUTTON") return;
+          loadTemplateIntoEditor(tpl);
+        });
+
+        const top = document.createElement("div");
+        top.style.display = "flex";
+        top.style.justifyContent = "space-between";
+        top.style.alignItems = "center";
+        top.style.gap = "8px";
+        top.innerHTML = `<strong style="font-size:13px;">${tpl.label}</strong><span class="code-badge">${tpl.action_code}</span>`;
+
+        const btns = document.createElement("div");
+        btns.style.display = "flex";
+        btns.style.gap = "6px";
+
+        const cloneBtn = document.createElement("button");
+        cloneBtn.className = "btn";
+        cloneBtn.style.padding = "3px 8px";
+        cloneBtn.style.fontSize = "11px";
+        cloneBtn.textContent = "Nhân bản";
+        cloneBtn.addEventListener("click", () => {
+          state.editingTemplateId = "";
+          tplEditorTitle.textContent = "Nhân bản mẫu Prompt mới";
+          tplEditingIdBadge.textContent = "new";
+          tplLabelInput.value = `${tpl.label} (Bản sao)`;
+          tplActionCodeInput.value = `${tpl.action_code}_copy`;
+          tplBodyInput.value = tpl.template || "";
+          renderTemplateList();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "icon-btn";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", async () => {
+          try {
+            const res = await fetch(`/api/prompts/template/${encodeURIComponent(tpl.id)}`, { method: "DELETE" });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Không xóa được.");
+            state.promptsLib = data.library;
+            if (state.editingTemplateId === tpl.id) loadTemplateIntoEditor(null);
+            populateActionSelect();
+            renderPromptManager();
+            updatePromptPreviewIfAuto();
+            showBanner(tab3Status, "info", `Đã xóa mẫu '${tpl.label}'.`);
+          } catch (err) {
+            showBanner(tab3Status, "error", err.message);
+          }
+        });
+
+        btns.appendChild(cloneBtn);
+        btns.appendChild(delBtn);
+        item.appendChild(top);
+        item.appendChild(btns);
+        templateListEl.appendChild(item);
+      });
+    }
+
+    function renderAnimalDescList() {
+      const descs = state.promptsLib.animal_descriptions || {};
+      animalDescListEl.innerHTML = "";
+      const entries = Object.entries(descs).sort((a, b) => a[0].localeCompare(b[0]));
+      if (!entries.length) {
+        animalDescListEl.innerHTML = '<div class="hint-text">Chưa có mô tả con vật nào.</div>';
+        return;
+      }
+      entries.forEach(([key, val]) => {
+        const row = document.createElement("div");
+        row.className = "desc-row";
+
+        const keyBadge = document.createElement("span");
+        keyBadge.className = "code-badge";
+        keyBadge.textContent = key;
+
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = val;
+
+        const saveBtn = document.createElement("button");
+        saveBtn.className = "btn";
+        saveBtn.style.padding = "6px 10px";
+        saveBtn.style.fontSize = "12px";
+        saveBtn.textContent = "Lưu";
+        saveBtn.addEventListener("click", async () => {
+          await saveAnimalDescriptionToServer(key, inp.value.trim(), true);
+          refreshSlotAutoDescriptions();
+          renderSlotControls();
+          updatePromptPreviewIfAuto();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "icon-btn";
+        delBtn.style.padding = "6px 9px";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", async () => {
+          const res = await fetch("/api/prompts/animal-description", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ animal_key: key, description: "", delete: true }),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            state.promptsLib = data.library;
+            renderAnimalDescList();
+            showBanner(tab3Status, "info", `Đã xóa mô tả của '${key}'.`);
+          }
+        });
+
+        row.appendChild(keyBadge);
+        row.appendChild(inp);
+        row.appendChild(saveBtn);
+        row.appendChild(delBtn);
+        animalDescListEl.appendChild(row);
+      });
+    }
+
+    varChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const v = chip.dataset.var || "";
+        const start = tplBodyInput.selectionStart ?? tplBodyInput.value.length;
+        const end = tplBodyInput.selectionEnd ?? start;
+        tplBodyInput.value =
+          tplBodyInput.value.slice(0, start) + v + tplBodyInput.value.slice(end);
+        tplBodyInput.focus();
+        tplBodyInput.setSelectionRange(start + v.length, start + v.length);
+      });
+    });
+
+    newTemplateBtn.addEventListener("click", () => loadTemplateIntoEditor(null));
+
+    cloneTemplateBtn.addEventListener("click", () => {
+      state.editingTemplateId = "";
+      tplEditorTitle.textContent = "Nhân bản mẫu Prompt mới";
+      tplEditingIdBadge.textContent = "new";
+      if (tplLabelInput.value.trim()) tplLabelInput.value += " (Bản sao)";
+      if (tplActionCodeInput.value.trim()) tplActionCodeInput.value += "_copy";
+      renderTemplateList();
+    });
+
+    saveTemplateBtn.addEventListener("click", async () => {
+      const payload = {
+        id: state.editingTemplateId || tplActionCodeInput.value.trim(),
+        label: tplLabelInput.value.trim(),
+        action_code: tplActionCodeInput.value.trim(),
+        template: tplBodyInput.value.trim(),
+      };
+      try {
+        const res = await fetch("/api/prompts/template", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không lưu được mẫu prompt.");
+        state.promptsLib = data.library;
+        populateActionSelect();
+        actionSelect.value = data.template.id;
+        loadTemplateIntoEditor(data.template);
+        updateFilenamePreview();
+        updatePromptPreviewIfAuto();
+        showBanner(tab3Status, "success", `Đã lưu mẫu '${data.template.label}' vào prompts_library.json.`);
+      } catch (err) {
+        showBanner(tab3Status, "error", err.message);
+      }
+    });
+
+    addAnimalDescBtn.addEventListener("click", async () => {
+      const k = newAnimalKeyInput.value.trim();
+      const d = newAnimalDescInput.value.trim();
+      if (!k || !d) {
+        showBanner(tab3Status, "warn", "Hãy nhập đủ Mã con vật và Mô tả tiếng Anh.");
+        return;
+      }
+      await saveAnimalDescriptionToServer(k, d, true);
+      newAnimalKeyInput.value = "";
+      newAnimalDescInput.value = "";
+      refreshSlotAutoDescriptions();
+      renderSlotControls();
+      updatePromptPreviewIfAuto();
+    });
+
+    openFlowFolderBtn.addEventListener("click", async () => {
+      try {
+        const res = await fetch("/api/open-flow-folder", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok || !data.opened) {
+          throw new Error(data.detail || "Không mở được thư mục.");
+        }
+        showBanner(tab2Status, "info", `Đã mở thư mục: ${data.path}`);
+      } catch (err) {
+        showBanner(tab2Status, "warn", err.message || "Không mở được thư mục 00_Flow_Inputs.");
+      }
+    });
+
+    // ---------------- TAB 4: VIDEO FRAME REVIEW & 1-CLICK EDITOR ----------------
+    function stopTab4LoopTimer() {
+      if (state.t4LoopTimer) {
+        clearInterval(state.t4LoopTimer);
+        state.t4LoopTimer = null;
+      }
+    }
+
+    function startTab4LoopTimer() {
+      stopTab4LoopTimer();
+      if (!state.t4Playing || state.tab !== "tab4") return;
+      const fps = Math.max(1, Math.min(30, Number(tab4FpsInput.value) || 10));
+      state.t4LoopTimer = setInterval(() => {
+        const active = getTab4ActiveFrameIndices();
+        if (active.length === 0) return;
+        state.t4PlayCursor = (state.t4PlayCursor + 1) % active.length;
+        renderTab4LoopCanvas();
+      }, Math.round(1000 / fps));
+    }
+
+    function getTab4ActiveFrameIndices() {
+      if (!state.t4Meta || !state.t4Frames.length) return [];
+      const total = state.t4Frames.length;
+      const s = Math.max(1, Math.min(total, Number(state.t4Meta.selectedStart) || 1));
+      const e = Math.max(s, Math.min(total, Number(state.t4Meta.selectedEnd) || total));
+      const dropped = new Set((state.t4Meta.droppedFrames || []).map(Number));
+      const list = [];
+      for (let i = s; i <= e; i++) {
+        if (!dropped.has(i)) list.push(i);
+      }
+      return list;
+    }
+
+    function getTab4EffectiveOffset(idx1b) {
+      const m = state.t4Meta;
+      if (!m) return { dx: 0, dy: 0 };
+      const off = (m.frameOffsets || {})[String(idx1b)] || {};
+      let dx = Number(off.dx || 0);
+      let dy = Number(off.dy || 0);
+      if ((m.stabilizeMode || "foot_lock") === "raw_anchor") {
+        const rd = (m.rawDeltas || [])[idx1b - 1];
+        if (rd) {
+          dx += Number(rd.dx || 0);
+          dy += Number(rd.dy || 0);
+        }
+      }
+      return { dx, dy };
+    }
+
+    function drawTab4Background(ctx, w, h, mode) {
+      if (mode === "grass") {
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#A8D672");
+        grad.addColorStop(1, "#8CC454");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(48, 86, 28, 0.25)";
+        ctx.beginPath();
+        ctx.ellipse(w / 2, h * 0.90, w * 0.21, h * 0.032, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (mode === "dark") {
+        ctx.fillStyle = "#262626";
+        ctx.fillRect(0, 0, w, h);
+      } else {
+        const sz = 16;
+        for (let y = 0; y < h; y += sz) {
+          for (let x = 0; x < w; x += sz) {
+            ctx.fillStyle = ((x / sz + y / sz) % 2 === 0) ? "#334155" : "#1e293b";
+            ctx.fillRect(x, y, sz, sz);
+          }
+        }
+      }
+      // Vạch sàn chuẩn y = 90%
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(74, 222, 128, 0.75)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.90);
+      ctx.lineTo(w, h * 0.90);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderTab4LoopCanvas() {
+      const w = tab4LoopCanvas.width;
+      const h = tab4LoopCanvas.height;
+      drawTab4Background(tab4LoopCtx, w, h, tab4BgSelect.value);
+
+      const active = getTab4ActiveFrameIndices();
+      if (!active.length) return;
+      const idx1b = active[state.t4PlayCursor % active.length];
+      const fInfo = state.t4Frames.find(f => f.index === idx1b);
+      if (!fInfo) return;
+      const img = state.t4ImageMap.get(fInfo.url);
+      if (img && img.complete && img.naturalWidth > 0) {
+        const { dx, dy } = getTab4EffectiveOffset(idx1b);
+        tab4LoopCtx.drawImage(img, dx, dy, w, h);
+      }
+      tab4LoopCtx.fillStyle = "rgba(15, 23, 42, 0.78)";
+      tab4LoopCtx.fillRect(8, 8, 54, 24);
+      tab4LoopCtx.fillStyle = "#ffffff";
+      tab4LoopCtx.font = "700 13px Segoe UI, sans-serif";
+      tab4LoopCtx.fillText(`#${idx1b}`, 16, 24);
+    }
+
+    function renderTab4EditCanvas() {
+      const w = tab4EditCanvas.width;
+      const h = tab4EditCanvas.height;
+      const bgMode = tab4BgSelect.value === "grass" ? "dark" : tab4BgSelect.value;
+      drawTab4Background(tab4EditCtx, w, h, bgMode);
+
+      if (!state.t4Meta || !state.t4Frames.length) return;
+      const idx1b = state.t4SelectedFrameIdx;
+      const fInfo = state.t4Frames.find(f => f.index === idx1b);
+      if (!fInfo) return;
+
+      // Onion skin: vẽ mờ frame trước (nếu có)
+      if (tab4OnionCheckbox.checked && idx1b > 1) {
+        const prevInfo = state.t4Frames.find(f => f.index === idx1b - 1);
+        const prevImg = prevInfo ? state.t4ImageMap.get(prevInfo.url) : null;
+        if (prevImg && prevImg.complete && prevImg.naturalWidth > 0) {
+          const pOff = getTab4EffectiveOffset(idx1b - 1);
+          tab4EditCtx.save();
+          tab4EditCtx.globalAlpha = 0.28;
+          tab4EditCtx.drawImage(prevImg, pOff.dx, pOff.dy, w, h);
+          tab4EditCtx.restore();
+        }
+      }
+
+      const img = state.t4ImageMap.get(fInfo.url);
+      if (img && img.complete && img.naturalWidth > 0) {
+        const { dx, dy } = getTab4EffectiveOffset(idx1b);
+        tab4EditCtx.drawImage(img, dx, dy, w, h);
+      }
+
+      tab4EditTitle.textContent = `Sửa chi tiết Frame #${idx1b}` + (fInfo.is_suspect ? " ⚠️" : "");
+      const manualOff = (state.t4Meta.frameOffsets || {})[String(idx1b)] || { dx: 0, dy: 0 };
+      tab4OffsetReadout.textContent = `dx=${manualOff.dx || 0}px, dy=${manualOff.dy || 0}px`;
+      tab4UndoBtn.textContent = `↩️ Hoàn tác (${fInfo.undo_count || 0})`;
+      tab4UndoBtn.disabled = !fInfo.undo_count || state.t4Busy;
+    }
+
+    function updateTab4LoopSummary() {
+      if (!state.t4Meta) {
+        tab4LoopSummary.textContent = "Chưa chọn";
+        return;
+      }
+      const active = getTab4ActiveFrameIndices();
+      tab4LoopSummary.textContent = `[${state.t4Meta.selectedStart}..${state.t4Meta.selectedEnd}] • ${active.length} frames`;
+    }
+
+    function renderTab4FrameStrip() {
+      tab4FrameStripEl.innerHTML = "";
+      if (!state.t4Meta || !state.t4Frames.length) {
+        tab4FrameStripEl.innerHTML = '<div class="hint-text" style="grid-column:1/-1;">Chưa có frame nào.</div>';
+        return;
+      }
+      const start = Number(state.t4Meta.selectedStart) || 1;
+      const end = Number(state.t4Meta.selectedEnd) || state.t4Frames.length;
+      const dropped = new Set((state.t4Meta.droppedFrames || []).map(Number));
+
+      state.t4Frames.forEach(f => {
+        const inRange = f.index >= start && f.index <= end;
+        const isDropped = dropped.has(f.index);
+        const card = document.createElement("div");
+        card.className =
+          "frame-thumb-card" +
+          (inRange && !isDropped ? " in-loop" : "") +
+          (isDropped ? " dropped" : "") +
+          (f.is_suspect ? " suspect" : "") +
+          (f.index === state.t4SelectedFrameIdx ? " editing" : "");
+
+        card.addEventListener("click", (e) => {
+          if (e.target.tagName === "INPUT") return;
+          state.t4SelectedFrameIdx = f.index;
+          renderTab4FrameStrip();
+          renderTab4EditCanvas();
+        });
+
+        const img = document.createElement("img");
+        img.src = f.url;
+        img.alt = `#${f.index}`;
+
+        const foot = document.createElement("div");
+        foot.className = "frame-thumb-foot";
+        const lbl = document.createElement("span");
+        lbl.style.color = f.is_suspect ? "#fca5a5" : "#e2e8f0";
+        lbl.textContent = f.is_suspect ? `#${f.index}!` : `#${f.index}`;
+
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = !isDropped;
+        chk.title = "Bỏ tick để loại frame lỗi này";
+        chk.addEventListener("change", () => {
+          const curDrops = new Set((state.t4Meta.droppedFrames || []).map(Number));
+          if (chk.checked) curDrops.delete(f.index);
+          else curDrops.add(f.index);
+          state.t4Meta.droppedFrames = Array.from(curDrops).sort((a, b) => a - b);
+          renderTab4FrameStrip();
+          updateTab4LoopSummary();
+          renderTab4LoopCanvas();
+        });
+
+        foot.appendChild(lbl);
+        foot.appendChild(chk);
+        card.appendChild(img);
+        card.appendChild(foot);
+        tab4FrameStripEl.appendChild(card);
+      });
+    }
+
+    async function loadStagingAssets() {
+      try {
+        const res = await fetch("/api/staging/assets");
+        const data = await res.json();
+        state.stagingAssets = data.assets || [];
+        renderStagingAssetList();
+        if (state.stagingAssets.length && !state.t4AssetKey) {
+          await selectStagingAsset(state.stagingAssets[0].asset_key);
+        } else if (state.t4AssetKey && state.stagingAssets.some(a => a.asset_key === state.t4AssetKey)) {
+          await selectStagingAsset(state.t4AssetKey);
+        }
+      } catch (err) {
+        showBanner(tab4Status, "error", "Không tải được danh sách _staging_data.");
+      }
+    }
+
+    function renderStagingAssetList() {
+      stagingAssetListEl.innerHTML = "";
+      if (!state.stagingAssets.length) {
+        stagingAssetListEl.innerHTML = '<div class="hint-text">Chưa có asset nào trong _staging_data/. Hãy chạy xử lý video MP4 trước.</div>';
+        return;
+      }
+      state.stagingAssets.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "staging-item" + (item.asset_key === state.t4AssetKey ? " active" : "");
+        div.addEventListener("click", () => selectStagingAsset(item.asset_key));
+
+        const top = document.createElement("div");
+        top.style.display = "flex";
+        top.style.justifyContent = "space-between";
+        top.style.alignItems = "center";
+        top.innerHTML = `<strong style="font-size:13px;">${item.asset_key}</strong>`;
+        if (item.suspect_frames && item.suspect_frames.length) {
+          const badge = document.createElement("span");
+          badge.className = "suspect-badge";
+          badge.textContent = `${item.suspect_frames.length} nghi lỗi`;
+          top.appendChild(badge);
+        }
+
+        const sub = document.createElement("div");
+        sub.className = "hint-text";
+        sub.style.margin = "0";
+        sub.textContent = `Loop [${item.selected_start}..${item.selected_end}] / ${item.total_frames} frames • ${item.fps} FPS`;
+
+        div.appendChild(top);
+        div.appendChild(sub);
+        stagingAssetListEl.appendChild(div);
+      });
+    }
+
+    async function selectStagingAsset(assetKey) {
+      try {
+        const res = await fetch(`/api/staging/${encodeURIComponent(assetKey)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không mở được asset.");
+        state.t4AssetKey = assetKey;
+        state.t4Meta = data.meta;
+        state.t4Frames = data.frames || [];
+        state.t4PlayCursor = 0;
+        if (
+          state.t4SelectedFrameIdx < 1 ||
+          state.t4SelectedFrameIdx > state.t4Frames.length
+        ) {
+          state.t4SelectedFrameIdx = state.t4Meta.selectedStart || 1;
+        }
+
+        tab4PreviewTitle.textContent = `Xem trước: ${assetKey}`;
+        tab4StartInput.max = String(state.t4Frames.length);
+        tab4EndInput.max = String(state.t4Frames.length);
+        tab4StartInput.value = String(state.t4Meta.selectedStart || 1);
+        tab4EndInput.value = String(state.t4Meta.selectedEnd || state.t4Frames.length);
+        tab4FpsInput.value = String(state.t4Meta.fps || 10);
+        tab4StabSelect.value = state.t4Meta.stabilizeMode || "foot_lock";
+
+        state.t4Frames.forEach(f => {
+          if (!state.t4ImageMap.has(f.url)) {
+            const img = new Image();
+            img.onload = () => {
+              renderTab4LoopCanvas();
+              renderTab4EditCanvas();
+            };
+            img.src = f.url;
+            state.t4ImageMap.set(f.url, img);
+          }
+        });
+
+        renderStagingAssetList();
+        renderTab4FrameStrip();
+        updateTab4LoopSummary();
+        renderTab4LoopCanvas();
+        renderTab4EditCanvas();
+        startTab4LoopTimer();
+      } catch (err) {
+        showBanner(tab4Status, "error", err.message);
+      }
+    }
+
+    async function applyTab4UpdatedFrame(frameIdx, newUrl, undoRemaining) {
+      const fInfo = state.t4Frames.find(f => f.index === frameIdx);
+      if (fInfo) {
+        fInfo.url = newUrl;
+        fInfo.undo_count = undoRemaining;
+      }
+      await new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          state.t4ImageMap.set(newUrl, img);
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = newUrl;
+      });
+      renderTab4FrameStrip();
+      renderTab4EditCanvas();
+      renderTab4LoopCanvas();
+    }
+
+    function collectTab4MetaPayload() {
+      if (!state.t4Meta) return null;
+      return {
+        selected_start: Number(state.t4Meta.selectedStart) || 1,
+        selected_end: Number(state.t4Meta.selectedEnd) || state.t4Frames.length,
+        dropped_frames: state.t4Meta.droppedFrames || [],
+        fps: Number(tab4FpsInput.value) || 10,
+        stabilize_mode: tab4StabSelect.value,
+        frame_offsets: state.t4Meta.frameOffsets || {},
+      };
+    }
+
+    reloadStagingBtn.addEventListener("click", loadStagingAssets);
+    tab4PlayBtn.addEventListener("click", () => {
+      state.t4Playing = !state.t4Playing;
+      tab4PlayBtn.textContent = state.t4Playing ? "⏸️ Tạm dừng" : "▶️ Chạy thử";
+      if (state.t4Playing) startTab4LoopTimer();
+      else stopTab4LoopTimer();
+    });
+    tab4BgSelect.addEventListener("change", () => {
+      renderTab4LoopCanvas();
+      renderTab4EditCanvas();
+    });
+    tab4StabSelect.addEventListener("change", () => {
+      if (!state.t4Meta) return;
+      state.t4Meta.stabilizeMode = tab4StabSelect.value;
+      renderTab4LoopCanvas();
+      renderTab4EditCanvas();
+    });
+    tab4FpsInput.addEventListener("input", () => {
+      if (state.t4Meta) state.t4Meta.fps = Number(tab4FpsInput.value) || 10;
+      startTab4LoopTimer();
+    });
+    tab4StartInput.addEventListener("input", () => {
+      if (!state.t4Meta) return;
+      const maxF = state.t4Frames.length || 1;
+      const s = Math.max(1, Math.min(maxF, Number(tab4StartInput.value) || 1));
+      state.t4Meta.selectedStart = s;
+      if ((Number(state.t4Meta.selectedEnd) || maxF) < s) {
+        state.t4Meta.selectedEnd = s;
+        tab4EndInput.value = String(s);
+      }
+      renderTab4FrameStrip();
+      updateTab4LoopSummary();
+      renderTab4LoopCanvas();
+    });
+    tab4EndInput.addEventListener("input", () => {
+      if (!state.t4Meta) return;
+      const maxF = state.t4Frames.length || 1;
+      const s = Number(state.t4Meta.selectedStart) || 1;
+      const e = Math.max(s, Math.min(maxF, Number(tab4EndInput.value) || maxF));
+      state.t4Meta.selectedEnd = e;
+      renderTab4FrameStrip();
+      updateTab4LoopSummary();
+      renderTab4LoopCanvas();
+    });
+    tab4OnionCheckbox.addEventListener("change", renderTab4EditCanvas);
+    tab4TolRange.addEventListener("input", () => {
+      tab4TolVal.textContent = tab4TolRange.value;
+    });
+
+    tab4ToolBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.t4Tool = btn.dataset.t4tool;
+        tab4ToolBtns.forEach(b => b.classList.toggle("active", b.dataset.t4tool === state.t4Tool));
+      });
+    });
+
+    tab4NudgeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!state.t4Meta) return;
+        const [ux, uy] = btn.dataset.nudge.split(",").map(Number);
+        const stepRadio = document.querySelector('input[name="t4Step"]:checked');
+        const step = stepRadio ? Number(stepRadio.value) : 1;
+        const key = String(state.t4SelectedFrameIdx);
+        state.t4Meta.frameOffsets = state.t4Meta.frameOffsets || {};
+        const cur = state.t4Meta.frameOffsets[key] || { dx: 0, dy: 0 };
+        state.t4Meta.frameOffsets[key] = {
+          dx: (cur.dx || 0) + ux * step,
+          dy: (cur.dy || 0) + uy * step,
+        };
+        renderTab4EditCanvas();
+        renderTab4LoopCanvas();
+      });
+    });
+
+    tab4ResetOffsetBtn.addEventListener("click", () => {
+      if (!state.t4Meta) return;
+      const key = String(state.t4SelectedFrameIdx);
+      if (state.t4Meta.frameOffsets) delete state.t4Meta.frameOffsets[key];
+      renderTab4EditCanvas();
+      renderTab4LoopCanvas();
+    });
+
+    tab4RefillFloodBtn.addEventListener("click", async () => {
+      if (!state.t4AssetKey || state.t4Busy) return;
+      state.t4Busy = true;
+      renderTab4EditCanvas();
+      try {
+        const res = await fetch(
+          `/api/staging/${encodeURIComponent(state.t4AssetKey)}/frame/${state.t4SelectedFrameIdx}/refill-floodfill`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              tolerance: Number(tab4TolRange.value),
+              anti_alias_edge: true,
+            }),
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không tách lại được frame.");
+        await applyTab4UpdatedFrame(data.frame_idx, data.url, data.undo_remaining || 0);
+        showBanner(tab4Status, "success", data.message);
+      } catch (err) {
+        showBanner(tab4Status, "error", err.message);
+      } finally {
+        state.t4Busy = false;
+        renderTab4EditCanvas();
+      }
+    });
+
+    tab4EditCanvas.addEventListener("mousedown", async (e) => {
+      if (!state.t4AssetKey || state.t4Busy) return;
+      const fInfo = state.t4Frames.find(f => f.index === state.t4SelectedFrameIdx);
+      if (!fInfo) return;
+      const img = state.t4ImageMap.get(fInfo.url);
+      if (!img || !img.naturalWidth) return;
+
+      const { cx, cy } = getCanvasMousePos(tab4EditCanvas, e);
+      const { dx, dy } = getTab4EffectiveOffset(state.t4SelectedFrameIdx);
+      const adjX = cx - dx;
+      const adjY = cy - dy;
+      const pxX = Math.max(0, Math.min(img.naturalWidth - 1, Math.floor((adjX / tab4EditCanvas.width) * img.naturalWidth)));
+      const pxY = Math.max(0, Math.min(img.naturalHeight - 1, Math.floor((adjY / tab4EditCanvas.height) * img.naturalHeight)));
+
+      const endpoint = state.t4Tool === "restore" ? "magic-restore" : "magic-erase";
+      state.t4Busy = true;
+      renderTab4EditCanvas();
+      try {
+        const res = await fetch(
+          `/api/staging/${encodeURIComponent(state.t4AssetKey)}/frame/${state.t4SelectedFrameIdx}/${endpoint}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              x: pxX,
+              y: pxY,
+              tolerance: Number(tab4TolRange.value),
+            }),
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không sửa được frame.");
+        if (data.noop) {
+          showBanner(tab4Status, "info", data.message);
+        } else {
+          await applyTab4UpdatedFrame(data.frame_idx, data.url, data.undo_remaining || 0);
+          showBanner(tab4Status, "success", data.message);
+        }
+      } catch (err) {
+        showBanner(tab4Status, "warn", err.message);
+      } finally {
+        state.t4Busy = false;
+        renderTab4EditCanvas();
+      }
+    });
+
+    tab4UndoBtn.addEventListener("click", async () => {
+      if (!state.t4AssetKey || state.t4Busy) return;
+      state.t4Busy = true;
+      renderTab4EditCanvas();
+      try {
+        const res = await fetch(
+          `/api/staging/${encodeURIComponent(state.t4AssetKey)}/frame/${state.t4SelectedFrameIdx}/undo`,
+          { method: "POST" }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không còn bước hoàn tác.");
+        await applyTab4UpdatedFrame(data.frame_idx, data.url, data.undo_remaining || 0);
+        showBanner(tab4Status, "info", data.message);
+      } catch (err) {
+        showBanner(tab4Status, "warn", err.message);
+      } finally {
+        state.t4Busy = false;
+        renderTab4EditCanvas();
+      }
+    });
+
+    tab4RebuildBtn.addEventListener("click", async () => {
+      if (!state.t4AssetKey || state.t4Busy) return;
+      state.t4Busy = true;
+      showBanner(tab4Status, "info", "Đang xuất lại GIF duyệt 384×384 & PNG Soi Viền...");
+      try {
+        const res = await fetch(
+          `/api/staging/${encodeURIComponent(state.t4AssetKey)}/rebuild-preview`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(collectTab4MetaPayload() || {}),
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không thể xuất lại GIF.");
+        showBanner(tab4Status, "success", data.message);
+        await loadStagingAssets();
+      } catch (err) {
+        showBanner(tab4Status, "error", err.message);
+      } finally {
+        state.t4Busy = false;
+      }
+    });
+
+    tab4PublishBtn.addEventListener("click", async () => {
+      if (!state.t4AssetKey || state.t4Busy) return;
+      state.t4Busy = true;
+      showBanner(tab4Status, "info", "Đang tối ưu PNG & nạp thẳng vào game Android...");
+      try {
+        const res = await fetch(
+          `/api/staging/${encodeURIComponent(state.t4AssetKey)}/publish`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(collectTab4MetaPayload() || {}),
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Không thể nạp vào game.");
+        showBanner(tab4Status, "success", data.message);
+        await loadStagingAssets();
+      } catch (err) {
+        showBanner(tab4Status, "error", err.message);
+      } finally {
+        state.t4Busy = false;
+      }
+    });
+
+    // Init
+    updateBgModeUi();
+    updateFlowCursor();
+    renderCropCanvas();
+    renderBoxList();
+    renderSlotControls();
+    renderFlowCanvas();
+    updateUndoButton();
+    updateFilenamePreview();
+    loadPoseLibrary();
+    loadPromptsLibrary().then(() => {
+      const first = (state.promptsLib.templates || [])[0];
+      if (first) loadTemplateIntoEditor(first);
+    });
+  </script>
+</body>
+</html>

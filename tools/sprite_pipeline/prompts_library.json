@@ -1,0 +1,47 @@
+{
+  "animal_descriptions": {
+    "boar": "the wild boar",
+    "rhino": "the sturdy plump chubby cartoon rhinoceros",
+    "beaver": "the plump chubby cartoon beaver",
+    "frog": "the cute plump green cartoon frog",
+    "spider": "the cute chubby purple cartoon spider"
+  },
+  "templates": [
+    {
+      "id": "walk_rear_34",
+      "label": "Đi bộ - Góc chéo hướng về sau (3/4 Rear Back-View)",
+      "action_code": "walk_rear34",
+      "template": "Wide full-body shot showing {count_animals} completely from head to paws, aligned on a single invisible horizontal baseline with generous empty {bg_margin} above and below, strictly zero cropping.\nFlat 2D cartoon sprite animation loop. Strictly preserve {exact_count_animals} ({animals_positioned}), their exact positions, proportions, flat cel-shaded colors, uniform thick black outlines, and {bg_color} from the start and end frames.\nLocked static 2D orthographic camera, zero zoom, zero pan, no forest, no ground line, no floor shadows, no lighting changes, no motion blur, silent video.\nMaintain a strict 3/4 rear back-view angle for {count_animals} facing diagonally away toward the upper-left; do NOT turn any head toward the camera, and do NOT shrink or move away into the distance.\n{column_rule}, walking smoothly IN-PLACE simultaneously on an invisible treadmill toward the upper-left: each animal's hind and front legs alternate steadily in a clean walking-away cycle, rumps sway gently side to side, bodies bob lightly, and tails swish softly behind, looping seamlessly back to the exact start pose."
+    },
+    {
+      "id": "walk_side",
+      "label": "Đi bộ - Góc nhìn phía ngang (Side Profile Left)",
+      "action_code": "walk_side",
+      "template": "Wide full-body shot showing {count_animals} completely from head to paws, aligned on a single invisible horizontal baseline with generous empty {bg_margin} above and below, strictly zero cropping.\nFlat 2D cartoon sprite animation loop. Strictly preserve {exact_count_animals} ({animals_positioned}), their exact positions, proportions, flat cel-shaded colors, uniform thick black outlines, and {bg_color} from the start and end frames.\nLocked static 2D orthographic camera, zero zoom, zero pan, no forest, no ground line, no floor shadows, no lighting changes, no motion blur, silent video.\nMaintain a strict flat side-profile angle for {count_animals} facing completely left; do NOT rotate their bodies, do NOT turn any head toward the camera, and do NOT slide left or drift forward across the frame.\n{column_rule}, walking smoothly IN-PLACE simultaneously on an invisible treadmill facing left: front and hind legs swing forward and backward steadily in a crisp alternating 2D side-walk cycle, bodies bob softly up and down, heads nod gently in rhythm, and tails sway naturally behind, looping seamlessly back to the exact start pose."
+    },
+    {
+      "id": "walk_front",
+      "label": "Đi bộ - Góc nhìn phía đằng trước (Direct Front View)",
+      "action_code": "walk_front",
+      "template": "Wide full-body shot showing {count_animals} completely from head to paws, aligned on a single invisible horizontal baseline with generous empty {bg_margin} above and below, strictly zero cropping.\nFlat 2D cartoon sprite animation loop. Strictly preserve {exact_count_animals} ({animals_positioned}), their exact positions, proportions, flat cel-shaded colors, uniform thick black outlines, and {bg_color} from the start and end frames.\nLocked static 2D orthographic camera, zero zoom, zero pan, no forest, no ground line, no floor shadows, no lighting changes, no motion blur, silent video.\nMaintain a strict straight front-facing view for {count_animals} looking forward toward the camera; keep their scale completely constant, do NOT walk closer, do NOT grow larger, and do NOT turn sideways.\n{column_rule}, walking smoothly IN-PLACE simultaneously toward the viewer: left and right front legs lift and step alternately forward and down while hind legs alternate subtly behind, plump bodies bob lightly with a cute gentle left-to-right waddle, and ears bounce softly in rhythm, looping seamlessly back to the exact start pose."
+    },
+    {
+      "id": "walk_front_34",
+      "label": "Đi bộ - Góc chéo hướng lên trước (3/4 Front View)",
+      "action_code": "walk_front34",
+      "template": "Wide full-body shot showing {count_animals} completely from head to paws, aligned on a single invisible horizontal baseline with generous empty {bg_margin} above and below, strictly zero cropping.\nFlat 2D cartoon sprite animation loop. Strictly preserve {exact_count_animals} ({animals_positioned}), their exact positions, proportions, flat cel-shaded colors, uniform thick black outlines, and {bg_color} from the start and end frames.\nLocked static 2D orthographic camera, zero zoom, zero pan, no forest, no ground line, no floor shadows, no lighting changes, no motion blur, silent video.\nMaintain a strict 3/4 front-view angle for {count_animals} facing diagonally forward toward the lower-left; keep their scale completely constant, do NOT walk closer, do NOT grow larger, do NOT turn straight toward the camera, and do NOT drift left or downward.\n{column_rule}, walking smoothly IN-PLACE simultaneously on an invisible treadmill toward the lower-left: front and hind legs alternate steadily in a clean diagonal walking-forward cycle, bodies bob softly with a light natural waddle, heads nod gently, and ears and tails bounce lightly in rhythm, looping seamlessly back to the exact start pose."
+    },
+    {
+      "id": "idle",
+      "label": "Đứng thở tại chỗ (Idle Breathing & Blinking)",
+      "action_code": "idle",
+      "template": "Wide full-body shot showing {count_animals} completely from head to paws, aligned on a single invisible horizontal baseline with generous empty {bg_margin} above and below, strictly zero cropping.\nFlat 2D cartoon sprite animation loop. Strictly preserve {exact_count_animals} ({animals_positioned}), their exact positions, proportions, flat cel-shaded colors, uniform thick black outlines, and {bg_color} from the start and end frames.\nLocked static 2D orthographic camera, zero zoom, zero pan, no forest, no ground line, no floor shadows, no lighting changes, no motion blur, silent video.\nMaintain the exact initial facing angle for {count_animals}; keep feet planted firmly in place without sliding or rotating.\n{column_rule}, performing a gentle calm idle breathing motion in place: chests rise and fall softly, bodies settle with subtle squash and stretch, ears twitch gently, and eyes blink naturally once, looping seamlessly back to the exact start pose."
+    },
+    {
+      "id": "hop",
+      "label": "Nhảy tại chỗ (In-Place Hopping)",
+      "action_code": "hop",
+      "template": "Wide full-body shot showing {count_animals} completely from head to paws, aligned on a single invisible horizontal baseline with generous empty {bg_margin} above and below, strictly zero cropping.\nFlat 2D cartoon sprite animation loop. Strictly preserve {exact_count_animals} ({animals_positioned}), their exact positions, proportions, flat cel-shaded colors, uniform thick black outlines, and {bg_color} from the start and end frames.\nLocked static 2D orthographic camera, zero zoom, zero pan, no forest, no ground line, no floor shadows, no lighting changes, no motion blur, silent video.\nMaintain the exact initial facing angle for {count_animals}; do NOT drift sideways, do NOT move closer or farther, and keep each jump inside its generous vertical margin.\n{column_rule}, performing a cheerful rhythmic hop straight up and down IN-PLACE: crouching slightly with light squash before takeoff, springing cheerfully upward with lively ear/tail follow-through, and landing softly back onto the exact starting baseline, looping seamlessly back to the exact start pose."
+    }
+  ]
+}
